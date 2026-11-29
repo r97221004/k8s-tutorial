@@ -51,7 +51,7 @@ grep -A 1 'values:' /tmp/volumes/local-vol-example.yaml      # check: your node'
                 - node-1
 ```
 
-The rest of this chapter, and the next ones, apply from `/tmp/volumes`.
+The rest of this chapter, and the next two, apply from `/tmp/volumes`. [Deleting PVs and PVCs](deleting-pvs-pvcs.md) removes it at the end.
 
 ## 1. The StorageClass
 
