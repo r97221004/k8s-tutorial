@@ -94,7 +94,7 @@ kind: StatefulSet
 metadata:
   name: local-sts
 spec:
-  serviceName: local-sts            # the headless Service; Headless Services creates it
+  serviceName: local-sts            # a headless Service of this name gives the Pods DNS names
   replicas: 2
   selector:
     matchLabels:
@@ -126,7 +126,7 @@ spec:
 
 Most of it looks like a [Deployment](../replicasets-deployments/introduction-to-deployments.md): `replicas`, a `selector`, and a Pod `template` whose labels match it. Two parts are new:
 
-- **`serviceName`** names the headless Service that gives each Pod a DNS name. It doesn't exist yet; [Headless Services](headless-services.md) creates it. The StatefulSet runs fine without it, but the Pods' DNS names won't work until it's there.
+- **`serviceName`** names the headless Service that gives each Pod a DNS name. This chapter doesn't create one: the StatefulSet runs fine without it, but its Pods have no DNS names. [Headless Services](headless-services.md) adds one, to another StatefulSet, and uses the names.
 - **`volumeClaimTemplates`** is a list of claims, written like the claim in [Creating PVs and PVCs](../volumes/creating-pvs-pvcs.md#3-the-persistentvolumeclaim), but without the `apiVersion` and `kind`. The StatefulSet makes one claim from it for each Pod. The container mounts it by the template's name, `local-volume`, the way a Pod usually names a volume in `spec.volumes`: there's no `volumes` section here at all.
 
 The template names its class, `local-storage`, so the default class from [Dynamic Provisioning](../volumes/dynamic-provisioning.md#5-the-default-class) never gets a say.

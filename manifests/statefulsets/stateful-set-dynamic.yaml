@@ -3,7 +3,7 @@ kind: StatefulSet
 metadata:
   name: local-sts
 spec:
-  serviceName: local-sts            # the headless Service; Headless Services creates it
+  serviceName: local-sts            # a headless Service of this name gives the Pods DNS names
   replicas: 2
   selector:
     matchLabels:
