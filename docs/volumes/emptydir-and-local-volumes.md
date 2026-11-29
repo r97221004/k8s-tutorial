@@ -107,7 +107,8 @@ A `local` volume fixes both. Its path is chosen by whoever creates the Persisten
 
 | | `emptyDir` | `hostPath` | `local` |
 |---|---|---|---|
-| Defined in | The Pod's `volumes` | The Pod's `volumes`, with a node path | A PersistentVolume, claimed by a PersistentVolumeClaim |
+| Defined in | The Pod's `volumes` | The Pod's `volumes`, with a node path | A PersistentVolume |
+| Needs a PV and PVC | No | No | **Yes**: the Pod mounts the PVC, which is bound to the PV |
 | Created | By Kubernetes, when the Pod is assigned to a node | Usually created empty if it's missing, unless its `type` says it must already exist, so a mistyped path gives no error | By an admin, before any Pod uses it |
 | A container restarts | Kept | Kept | Kept |
 | The Pod is deleted and recreated | **Lost**: the new Pod gets a new, empty one | **Kept only if** the new Pod happens to land on the same node | **Kept**: the new Pod is placed on the same node |
