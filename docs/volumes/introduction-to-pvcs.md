@@ -147,7 +147,7 @@ flowchart TB
         dp2["📦 Pod"]
         dclaim1["📝 PVC<br/>1Gi"]
         dclaim2["📝 PVC<br/>8Gi"]
-        sc["⚙️ StorageClass<br/>+ provisioner"]
+        sc["⚙️ StorageClass<br/>+ provisioner<br/>creates the PVs"]
         dpv1["💾 PV 1Gi<br/>made for it"]
         dpv2["💾 PV 8Gi<br/>made for it"]
         dnote["Each new claim gets a volume<br/>made to fit, as long as<br/>the storage can provide it"]
@@ -155,8 +155,8 @@ flowchart TB
         dp2 --> dclaim2
         dclaim1 -->|bound| dpv1
         dclaim2 -->|bound| dpv2
-        sc -.->|creates| dpv1
-        sc -.->|creates| dpv2
+        sc -.-> dpv1
+        sc -.-> dpv2
         dpv2 ~~~ dnote
     end
 
