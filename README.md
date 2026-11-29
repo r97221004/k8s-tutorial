@@ -137,7 +137,7 @@ Two machines, plus basic shell and container familiarity:
 **Part 10 — StatefulSets**
 
 - [**Introduction to StatefulSets**](docs/statefulsets/introduction-to-statefulsets.md) — stable names, stable storage, and ordered startup, for apps whose Pods aren't interchangeable.
-- [**Creating a StatefulSet**](docs/statefulsets/creating-statefulsets.md) — prepare PersistentVolumes, create a StatefulSet, and see each Pod keep its name and its data. *(coming soon)*
+- [**Creating a StatefulSet**](docs/statefulsets/creating-statefulsets.md) — prepare PersistentVolumes, create a StatefulSet, and see each Pod keep its name and its data.
 - [**StatefulSets with Dynamic Provisioning**](docs/statefulsets/statefulsets-dynamic-provisioning.md) — let volumeClaimTemplates create a claim, and a volume, for every Pod. *(coming soon)*
 - [**Headless Services**](docs/statefulsets/headless-services.md) — give each StatefulSet Pod its own DNS name, with a Service that has no ClusterIP. *(coming soon)*
 
