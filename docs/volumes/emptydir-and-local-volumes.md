@@ -54,7 +54,7 @@ A `local` volume is a disk, or a directory, on one particular node. It isn't dec
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: local-pv
+  name: local-volume
 spec:
   capacity:
     storage: 1Gi
@@ -62,7 +62,7 @@ spec:
     - ReadWriteOnce
   storageClassName: local-storage  # the StorageClass below
   local:
-    path: /mnt/disks/vol1          # must already exist on the node
+    path: /mnt/disks/local1        # must already exist on the node
   nodeAffinity:                    # mandatory: which node that path is on
     required:
       nodeSelectorTerms:

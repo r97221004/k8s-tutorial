@@ -86,6 +86,7 @@ To bind, Kubernetes looks for a volume that matches the claim on every point:
 |---|---|
 | `resources.requests.storage` | Its `capacity` is at least that much |
 | `accessModes` | It supports all of them |
+| `volumeMode` | It has the same one: `Filesystem`, the default, or `Block` |
 | `storageClassName` | It has the same class |
 | `selector` (optional) | Its labels match, like a Service's selector matching Pods |
 
