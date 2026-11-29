@@ -43,10 +43,16 @@ cp manifests/volumes/local-storage-class.yaml manifests/volumes/local-vol-exampl
    manifests/volumes/local-vol-claim.yaml /tmp/volumes/
 NODE_HOSTNAME=$(kubectl get nodes -o jsonpath='{.items[0].metadata.labels.kubernetes\.io/hostname}')
 sed -i "s/- node-1/- $NODE_HOSTNAME/" /tmp/volumes/local-vol-example.yaml
-grep -A 1 'values:' /tmp/volumes/local-vol-example.yaml      # check: your node's hostname
+grep -A 7 'nodeAffinity:' /tmp/volumes/local-vol-example.yaml   # check: your node's hostname
 ```
 
 ```text
+  nodeAffinity:                      # mandatory for local: which node that path is on
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
               values:
                 - node-1
 ```
