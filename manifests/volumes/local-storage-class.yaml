@@ -1,0 +1,6 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: local-storage
+provisioner: kubernetes.io/no-provisioner   # nothing creates volumes for this class
+volumeBindingMode: WaitForFirstConsumer     # bind a claim only once a Pod that uses it is scheduled
