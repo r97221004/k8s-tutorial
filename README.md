@@ -132,7 +132,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Creating PVs and PVCs**](docs/volumes/creating-pvs-pvcs.md) — create a PersistentVolume by hand, and claim it with a PersistentVolumeClaim.
 - [**Mounting Volumes in Pods**](docs/volumes/mounting-volumes.md) — mount a claim into a Pod, write to it, and see the data outlive the Pod.
 - [**Deleting PVs and PVCs**](docs/volumes/deleting-pvs-pvcs.md) — what happens to the data when a claim or a volume is deleted, and how the reclaim policy decides.
-- [**Dynamic Provisioning**](docs/volumes/dynamic-provisioning.md) — install a StorageClass, and let claims create their own PersistentVolumes. *(coming soon)*
+- [**Dynamic Provisioning**](docs/volumes/dynamic-provisioning.md) — install a StorageClass, and let claims create their own PersistentVolumes.
 
 **Part 10 — StatefulSets**
 
