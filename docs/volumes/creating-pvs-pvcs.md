@@ -84,7 +84,7 @@ NAME            PROVISIONER                    RECLAIMPOLICY   VOLUMEBINDINGMODE
 local-storage   kubernetes.io/no-provisioner   Delete          WaitForFirstConsumer   false                  3s
 ```
 
-`RECLAIMPOLICY` says `Delete`, the default for a class. That only applies to volumes a provisioner creates for the class, and this one has none. The volume you're about to make sets its own policy.
+`RECLAIMPOLICY` says `Delete` because that's the default when a class doesn't set one. A class's policy is only copied onto volumes its provisioner creates, and this class has no provisioner, so it never applies. The volume you're about to make sets its own policy, `Retain`.
 
 The class isn't marked as the default, so claims that leave out `storageClassName` still don't get it.
 
