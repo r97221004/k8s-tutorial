@@ -151,20 +151,35 @@ Two machines, plus basic shell and container familiarity:
 - [**Passing Secrets as Environment Variables**](docs/configmaps-secrets/secrets-as-env-vars.md) — hand a Secret's values to a container as environment variables, and what that exposes.
 - [**Mounting Secrets as Volumes**](docs/configmaps-secrets/secrets-as-volumes.md) — mount a Secret as files, with tight permissions, kept in memory on the node.
 
-**Part 12 — Core Objects**
+**Part 12 — Project: Color API with MongoDB**
+
+- [**Project Overview**](docs/project/project-overview.md) — what the project builds, and how the pieces fit together. *(coming soon)*
+- [**Creating Database Credentials**](docs/project/database-credentials.md) — create the credentials the database and the app will use. *(coming soon)*
+- [**Creating the Headless Service and ConfigMaps**](docs/project/headless-service-and-configmaps.md) — create the database's headless Service and its ConfigMaps. *(coming soon)*
+- [**Creating the StatefulSet**](docs/project/creating-the-statefulset.md) — write the StatefulSet that runs the database. *(coming soon)*
+- [**Deploying and Validating the StatefulSet**](docs/project/deploying-the-statefulset.md) — deploy the database, and check that it works. *(coming soon)*
+- [**Testing Scaling the StatefulSet**](docs/project/scaling-the-statefulset.md) — scale the database's StatefulSet, and see what happens. *(coming soon)*
+- [**Color API v2.0: Refactoring the Code**](docs/project/color-api-v2-refactoring.md) — restructure color-api's code, ready for a database. *(coming soon)*
+- [**Color API v2.0: Persisting Data in MongoDB**](docs/project/color-api-v2-persisting-data.md) — store color-api's data in MongoDB. *(coming soon)*
+- [**Color API v2.0: Database Connection Logic**](docs/project/color-api-v2-database-connection.md) — connect color-api to the database. *(coming soon)*
+- [**Color API v2.0: Routes for Business Logic**](docs/project/color-api-v2-routes.md) — add the routes that use the database. *(coming soon)*
+- [**Deploying the New Color API Version**](docs/project/deploying-color-api-v2.md) — deploy color-api v2.0 against the database. *(coming soon)*
+- [**Project Wrap-Up and Clean-Up**](docs/project/wrap-up-and-clean-up.md) — look back at the project, and remove everything it created. *(coming soon)*
+
+**Part 13 — Core Objects**
 
 - [**Scheduling, Taints & Tolerations**](docs/core-objects/scheduling.md) — control where Pods can land.
 - [**DaemonSet (intro)**](docs/core-objects/daemonset.md) — one Pod per node.
 - [**Job & CronJob**](docs/core-objects/job-cronjob.md) — batch and scheduled work.
 
-**Part 13 — Running & Operating**
+**Part 14 — Running & Operating**
 
 - [**Scaling**](docs/running-and-operating/scaling.md) — manual and autoscaling.
 - [**Graceful Shutdown & Disruptions**](docs/running-and-operating/graceful-shutdown.md) — SIGTERM, preStop, drains, and PDBs.
 - [**Debugging**](docs/running-and-operating/debugging.md) — the commands that explain a broken Pod.
 - [**Security Basics**](docs/running-and-operating/security-basics.md) — ServiceAccounts, RBAC, Secrets, and NetworkPolicy.
 
-**Part 14 — Networking & Access**
+**Part 15 — Networking & Access**
 
 - [**Service Discovery & DNS**](docs/networking/dns.md) — find Pods by name.
 - [**Ingress**](docs/networking/ingress.md) — route external traffic by host/path.
