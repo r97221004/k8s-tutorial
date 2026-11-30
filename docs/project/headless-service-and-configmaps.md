@@ -44,7 +44,7 @@ spec:
 
 It's [`color-svc`](../statefulsets/headless-services.md#1-a-service-with-no-ip) again, for MongoDB:
 
-- **`clusterIP: None`** makes it headless. MongoDB's StatefulSet will name it in `serviceName`, and each of its Pods gets a DNS name of its own: the first, `mongodb-0` if the StatefulSet is called `mongodb`, becomes `mongodb-0.mongodb-svc`. That's how color-api will find the database: by a name that survives the Pod being replaced, as in [Headless Services](../statefulsets/headless-services.md#7-the-name-survives-the-pod).
+- **`clusterIP: None`** makes it headless. MongoDB's StatefulSet will name it in `serviceName`, and each of its Pods gets a DNS name of its own: the first, `mongodb-ss-0`, becomes `mongodb-ss-0.mongodb-svc`. That's how color-api will find the database: by a name that survives the Pod being replaced, as in [Headless Services](../statefulsets/headless-services.md#7-the-name-survives-the-pod).
 - **`selector: app: mongodb`** picks the Pods. The StatefulSet's Pods will need that label.
 - **`port` and `targetPort` are both `27017`**, MongoDB's own port. They have to match: as [Headless Services](../statefulsets/headless-services.md#6-the-port-is-the-pods) showed, nothing translates one into the other when DNS hands out the Pod's IP. Clients connect to `27017`, whatever `port` says.
 
