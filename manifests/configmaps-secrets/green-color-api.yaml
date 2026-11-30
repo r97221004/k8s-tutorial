@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: green-color-api
+  labels:
+    app: green-color-api
+spec:
+  containers:
+    - name: color-api
+      image: <YOUR_DOCKERHUB_USER>/color-api:1.4.0
+      envFrom:
+        - configMapRef:
+            name: green-env-vars      # COLOR_CONFIG_PATH
+      volumeMounts:
+        - name: color-config
+          mountPath: /mnt/config      # one file per key in green-files
+          readOnly: true
+      ports:
+        - containerPort: 8080
+      resources:
+        limits:
+          memory: 128Mi
+          cpu: 500m
+  volumes:
+    - name: color-config
+      configMap:
+        name: green-files

@@ -75,7 +75,7 @@ The first should be `yes`; the second should be `no`.
 
 ## Secrets depend on access control
 
-As the [Secret](../config-and-data/secret.md) chapter showed, base64 is not encryption. The main protection is RBAC: restrict who can `get`, `list`, or `watch` Secrets.
+As the [Secret](../configmaps-secrets/introduction-to-secrets.md) chapter showed, base64 is not encryption. The main protection is RBAC: restrict who can `get`, `list`, or `watch` Secrets.
 
 ```bash
 kubectl auth can-i get secrets \

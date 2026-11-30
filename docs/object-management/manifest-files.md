@@ -6,7 +6,7 @@
 
 So far you've described every object with flags: `kubectl run color-api --image=… --port=8080`. A **manifest** writes the same description down in a YAML file, so you can keep it, review it, and apply it again later. Both file-based approaches from [Object Management](object-management.md) start here.
 
-The good news: **almost every Kubernetes object has the same four top-level fields.** Three of them, `apiVersion`, `kind`, and `metadata`, appear in every object. The fourth is usually `spec`. A few objects that just hold data use a different field instead: a [ConfigMap](../config-and-data/configmap.md), like the `color-config` in [Object Management](object-management.md), has `data`. Learn the shape once, and every manifest in this guide reads the same way.
+The good news: **almost every Kubernetes object has the same four top-level fields.** Three of them, `apiVersion`, `kind`, and `metadata`, appear in every object. The fourth is usually `spec`. A few objects that just hold data use a different field instead: a [ConfigMap](../configmaps-secrets/introduction-to-configmaps.md), like the `color-config` in [Object Management](object-management.md), has `data`. Learn the shape once, and every manifest in this guide reads the same way.
 
 ## The color-api Pod as a manifest
 

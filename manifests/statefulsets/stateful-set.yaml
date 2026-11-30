@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: local-sts
+spec:
+  serviceName: local-sts            # a headless Service of this name gives the Pods DNS names
+  replicas: 2
+  selector:
+    matchLabels:
+      app: local-sts
+  template:
+    metadata:
+      labels:
+        app: local-sts
+    spec:
+      containers:
+        - name: local-sts
+          image: busybox:1.36
+          command: ["sh", "-c", "sleep 3600"]
+          resources:
+            limits:
+              memory: 128Mi
+              cpu: 500m
+          volumeMounts:
+            - name: local-volume
+              mountPath: /mnt/local
+  volumeClaimTemplates:             # one claim per Pod, made from this
+    - metadata:
+        name: local-volume
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: local-storage
+        resources:
+          requests:
+            storage: 128Mi

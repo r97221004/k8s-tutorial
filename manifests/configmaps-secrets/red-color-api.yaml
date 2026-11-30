@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: red-color-api
+  labels:
+    app: red-color-api
+spec:
+  containers:
+    - name: color-api
+      image: <YOUR_DOCKERHUB_USER>/color-api:1.4.0
+      env:
+        - name: COLOR                 # the variable in the container
+          valueFrom:
+            configMapKeyRef:
+              name: red-config        # the ConfigMap
+              key: COLOR              # the key in it
+      ports:
+        - containerPort: 8080
+      resources:
+        limits:
+          memory: 128Mi
+          cpu: 500m

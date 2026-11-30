@@ -75,4 +75,4 @@ Leave Metrics Server installed if you want `kubectl top` and future HPA examples
 
 ---
 
-[← Environment Variables & Mounts](../config-and-data/env-and-mounts.md) · [↑ Contents](../../README.md) · [Graceful Shutdown & Disruptions →](graceful-shutdown.md)
+[← Namespace](../core-objects/namespace.md) · [↑ Contents](../../README.md) · [Graceful Shutdown & Disruptions →](graceful-shutdown.md)

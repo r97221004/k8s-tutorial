@@ -141,4 +141,4 @@ kubectl rollout status deployment/web
 
 ---
 
-[← Environment Variables & Mounts](../config-and-data/env-and-mounts.md) · [↑ Contents](../../README.md) · [Scaling →](scaling.md)
+[← Namespace](../core-objects/namespace.md) · [↑ Contents](../../README.md) · [Scaling →](scaling.md)

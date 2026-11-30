@@ -136,22 +136,26 @@ Two machines, plus basic shell and container familiarity:
 
 **Part 10 — StatefulSets**
 
-- [**Introduction to StatefulSets**](docs/statefulsets/introduction-to-statefulsets.md) — stable names, stable storage, and ordered startup, for apps whose Pods aren't interchangeable. *(coming soon)*
-- [**Creating a StatefulSet**](docs/statefulsets/creating-statefulsets.md) — prepare PersistentVolumes, create a StatefulSet, and see each Pod keep its name and its data. *(coming soon)*
-- [**StatefulSets with Dynamic Provisioning**](docs/statefulsets/statefulsets-dynamic-provisioning.md) — let volumeClaimTemplates create a claim, and a volume, for every Pod. *(coming soon)*
-- [**Headless Services**](docs/statefulsets/headless-services.md) — give each StatefulSet Pod its own DNS name, with a Service that has no ClusterIP. *(coming soon)*
+- [**Introduction to StatefulSets**](docs/statefulsets/introduction-to-statefulsets.md) — stable names, stable storage, and ordered startup, for apps whose Pods aren't interchangeable.
+- [**Creating a StatefulSet**](docs/statefulsets/creating-statefulsets.md) — prepare PersistentVolumes, create a StatefulSet, and see each Pod keep its name and its data.
+- [**StatefulSets with Dynamic Provisioning**](docs/statefulsets/statefulsets-dynamic-provisioning.md) — let volumeClaimTemplates create a claim, and a volume, for every Pod.
+- [**Headless Services**](docs/statefulsets/headless-services.md) — give each StatefulSet Pod its own DNS name, with a Service that has no ClusterIP.
 
-**Part 11 — Core Objects**
+**Part 11 — ConfigMaps & Secrets**
+
+- [**Introduction to ConfigMaps**](docs/configmaps-secrets/introduction-to-configmaps.md) — keep settings out of the image, so one image runs everywhere with different configuration.
+- [**Color API v1.4: Color from Configuration**](docs/configmaps-secrets/color-api-color-from-config.md) — let color-api read its color from an environment variable or a file, so a ConfigMap can set it without a rebuild.
+- [**Passing ConfigMaps as Environment Variables**](docs/configmaps-secrets/configmaps-as-env-vars.md) — hand a ConfigMap's values to a container as environment variables, and see why a change doesn't reach a running Pod.
+- [**Mounting ConfigMaps as Volumes**](docs/configmaps-secrets/configmaps-as-volumes.md) — mount a ConfigMap as files, and watch a change reach a running Pod.
+- [**Introduction to Secrets**](docs/configmaps-secrets/introduction-to-secrets.md) — how Secrets differ from ConfigMaps, and why base64 isn't encryption.
+- [**Passing Secrets as Environment Variables**](docs/configmaps-secrets/secrets-as-env-vars.md) — hand a Secret's values to a container as environment variables, and what that exposes.
+- [**Mounting Secrets as Volumes**](docs/configmaps-secrets/secrets-as-volumes.md) — mount a Secret as files, with tight permissions, kept in memory on the node.
+
+**Part 12 — Core Objects**
 
 - [**Scheduling, Taints & Tolerations**](docs/core-objects/scheduling.md) — control where Pods can land.
 - [**DaemonSet (intro)**](docs/core-objects/daemonset.md) — one Pod per node.
 - [**Job & CronJob**](docs/core-objects/job-cronjob.md) — batch and scheduled work.
-
-**Part 12 — Configuration & Data**
-
-- [**ConfigMap**](docs/config-and-data/configmap.md) — keep config out of the image.
-- [**Secret**](docs/config-and-data/secret.md) — sensitive values.
-- [**Environment Variables & Mounts**](docs/config-and-data/env-and-mounts.md) — how config reaches the container.
 
 **Part 13 — Running & Operating**
 

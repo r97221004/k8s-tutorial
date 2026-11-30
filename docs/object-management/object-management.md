@@ -93,7 +93,7 @@ kubectl delete -f color-api.yaml
 
 ## The difference that matters: changes made elsewhere
 
-Imperative object configuration and declarative object configuration both use files. The difference shows up when someone changes the live object **outside** the file. Say `color-config.yaml` describes a [ConfigMap](../config-and-data/configmap.md), a small object that holds settings, here `COLOR: blue`. After you create it, a teammate runs:
+Imperative object configuration and declarative object configuration both use files. The difference shows up when someone changes the live object **outside** the file. Say `color-config.yaml` describes a [ConfigMap](../configmaps-secrets/introduction-to-configmaps.md), a small object that holds settings, here `COLOR: blue`. After you create it, a teammate runs:
 
 ```bash
 kubectl label configmap color-config team=web

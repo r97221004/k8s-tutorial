@@ -27,7 +27,7 @@ Each of those is solvable with enough scripts. But the scripts grow, drift betwe
 | **Load balancing** | Bring your own nginx/HAProxy | A [Service](../services/what-are-services.md) spreads traffic across Pods |
 | **Scaling** | Start containers by hand | Change `replicas`, or [autoscale](../running-and-operating/scaling.md) on metrics |
 | **Service discovery** | Names resolve within one host | [Cluster DNS](../networking/dns.md) works from any node |
-| **Config & secrets** | Copied onto every host | [ConfigMaps](../config-and-data/configmap.md) and [Secrets](../config-and-data/secret.md), injected at deploy |
+| **Config & secrets** | Copied onto every host | [ConfigMaps](../configmaps-secrets/introduction-to-configmaps.md) and [Secrets](../configmaps-secrets/introduction-to-secrets.md), injected at deploy |
 | **Releases** | Stop old, start new, roll back by hand | [Rolling updates](../replicasets-deployments/understanding-rollouts.md) with one-command rollback |
 | **Data** | Volumes tied to one host | [PersistentVolumeClaims](../volumes/introduction-to-pvcs.md) outlive the Pod |
 
