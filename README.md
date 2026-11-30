@@ -143,7 +143,7 @@ Two machines, plus basic shell and container familiarity:
 
 **Part 11 — ConfigMaps & Secrets**
 
-- [**Introduction to ConfigMaps**](docs/configmaps-secrets/introduction-to-configmaps.md) — keep settings out of the image, so one image runs everywhere with different configuration. *(coming soon)*
+- [**Introduction to ConfigMaps**](docs/configmaps-secrets/introduction-to-configmaps.md) — keep settings out of the image, so one image runs everywhere with different configuration.
 - [**Color API v1.4: Color from Configuration**](docs/configmaps-secrets/color-api-color-from-config.md) — let color-api read its color from an environment variable or a file, so a ConfigMap can set it without a rebuild. *(coming soon)*
 - [**Passing ConfigMaps as Environment Variables**](docs/configmaps-secrets/configmaps-as-env-vars.md) — hand a ConfigMap's values to a container as environment variables, and see why a change doesn't reach a running Pod. *(coming soon)*
 - [**Mounting ConfigMaps as Volumes**](docs/configmaps-secrets/configmaps-as-volumes.md) — mount a ConfigMap as files, and watch a change reach a running Pod. *(coming soon)*
