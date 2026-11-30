@@ -24,16 +24,34 @@ cp manifests/volumes/local-storage-class.yaml manifests/statefulsets/pvs.yaml \
    manifests/statefulsets/stateful-set.yaml /tmp/statefulsets/
 NODE_HOSTNAME=$(kubectl get nodes -o jsonpath='{.items[0].metadata.labels.kubernetes\.io/hostname}')
 sed -i "s/- node-1/- $NODE_HOSTNAME/" /tmp/statefulsets/pvs.yaml
-grep -A 1 'values:' /tmp/statefulsets/pvs.yaml      # check: your node's hostname, three times
+grep -A 7 'nodeAffinity:' /tmp/statefulsets/pvs.yaml   # check: your node's hostname, three times
 ```
 
 ```text
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
               values:
                 - node-1
 --
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
               values:
                 - node-1
 --
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
               values:
                 - node-1
 ```
