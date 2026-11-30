@@ -193,4 +193,4 @@ kubectl taint node "$NODE" dedicated=lab:NoSchedule-
 
 ---
 
-[← Headless Services](../statefulsets/headless-services.md) · [↑ Contents](../../README.md) · [DaemonSet (intro) →](daemonset.md)
+[← Mounting Secrets as Volumes](../configmaps-secrets/secrets-as-volumes.md) · [↑ Contents](../../README.md) · [DaemonSet (intro) →](daemonset.md)

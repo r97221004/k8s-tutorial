@@ -198,7 +198,7 @@ Ingress is stable and widely understood, but it is intentionally small: host/pat
 
 ## Best practices
 
-- **Terminate TLS at the Ingress** (a `tls:` block referencing a [Secret](../config-and-data/secret.md), often automated with cert-manager).
+- **Terminate TLS at the Ingress** (a `tls:` block referencing a [Secret](../configmaps-secrets/introduction-to-secrets.md), often automated with cert-manager).
 - **One controller, many Ingress resources** — don't expose Services individually.
 - **Set `ingressClassName`** explicitly so the right controller picks up the rule.
 - **Keep app Services as ClusterIP** behind the Ingress; only the controller is exposed.

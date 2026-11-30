@@ -257,7 +257,7 @@ curl http://$(kubectl get pod color-red -o jsonpath='{.status.podIP}'):8080/api
 # {"color":"red","hostname":"color-red"}
 ```
 
-Notice that this Pod skips `Pulling` in its Events: the image is already on the node. Building an image once and configuring it per environment is the idea behind [ConfigMaps](../config-and-data/configmap.md).
+Notice that this Pod skips `Pulling` in its Events: the image is already on the node. Building an image once and configuring it per environment is the idea behind [ConfigMaps](../configmaps-secrets/introduction-to-configmaps.md).
 
 ## 6. Ship a new version
 

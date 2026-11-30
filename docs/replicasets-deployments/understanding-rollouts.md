@@ -329,7 +329,7 @@ Two changes, one new revision, 7. Notice its cause, though: `set image` and `set
 
 ## 7. Restart without changing anything
 
-Sometimes you want fresh Pods without changing the app: say, to pick up a new [ConfigMap](../config-and-data/configmap.md) that the containers only read at startup. Deleting the Pods would work, but all at once, like the outage in [ReplicaSets Can't Update Pods](replicaset-updates.md#4-delete-them-all). Instead, ask the Deployment for a rollout:
+Sometimes you want fresh Pods without changing the app: say, to pick up a new [ConfigMap](../configmaps-secrets/introduction-to-configmaps.md) that the containers only read at startup. Deleting the Pods would work, but all at once, like the outage in [ReplicaSets Can't Update Pods](replicaset-updates.md#4-delete-them-all). Instead, ask the Deployment for a rollout:
 
 ```bash
 kubectl rollout restart deployment/nginx-deployment

@@ -26,8 +26,8 @@ kubectl wait --for=condition=Ready pod/color-api --timeout=60s
 | Command | Creates |
 |---|---|
 | `kubectl create deployment web --image=nginx:1.27 --replicas=3` | a [Deployment](../replicasets-deployments/introduction-to-deployments.md) |
-| `kubectl create configmap color-config --from-literal=COLOR=blue` | a [ConfigMap](../config-and-data/configmap.md) |
-| `kubectl create secret generic db --from-literal=password=s3cret` | a [Secret](../config-and-data/secret.md) |
+| `kubectl create configmap color-config --from-literal=COLOR=blue` | a [ConfigMap](../configmaps-secrets/introduction-to-configmaps.md) |
+| `kubectl create secret generic db --from-literal=password=s3cret` | a [Secret](../configmaps-secrets/introduction-to-secrets.md) |
 | `kubectl create namespace dev` | a [Namespace](../labels-namespaces/managing-namespaces.md) |
 | `kubectl create job hello --image=busybox:1.36 -- echo hi` | a [Job](../core-objects/job-cronjob.md) |
 

@@ -241,4 +241,4 @@ There are no claims to delete: this StatefulSet had no `volumeClaimTemplates`.
 
 ---
 
-[← StatefulSets with Dynamic Provisioning](statefulsets-dynamic-provisioning.md) · [↑ Contents](../../README.md) · [Scheduling, Taints & Tolerations →](../core-objects/scheduling.md)
+[← StatefulSets with Dynamic Provisioning](statefulsets-dynamic-provisioning.md) · [↑ Contents](../../README.md) · [Introduction to ConfigMaps →](../configmaps-secrets/introduction-to-configmaps.md)
