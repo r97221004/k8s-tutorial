@@ -1,0 +1,13 @@
+# Lab only: a convenience copy of the Secret that Creating Database Credentials
+# creates with kubectl create secret. The password is a throwaway lab value.
+# Real Secrets don't belong in Git; see Introduction to Secrets.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongodb-root-creds
+  labels:
+    app: mongodb
+type: Opaque
+data:
+  username: cm9vdF91c2Vy
+  password: cm9vdF9wYXNzd29yZA==

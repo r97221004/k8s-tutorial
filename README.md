@@ -154,7 +154,7 @@ Two machines, plus basic shell and container familiarity:
 **Part 12 — Project: Color API with MongoDB**
 
 - [**Project Overview**](docs/project/project-overview.md) — what the project builds, and how the pieces fit together.
-- [**Creating Database Credentials**](docs/project/database-credentials.md) — create the credentials the database and the app will use. *(coming soon)*
+- [**Creating Database Credentials**](docs/project/database-credentials.md) — create the credentials the database and the app will use.
 - [**Creating the Headless Service and ConfigMaps**](docs/project/headless-service-and-configmaps.md) — create the database's headless Service and its ConfigMaps. *(coming soon)*
 - [**Creating the StatefulSet**](docs/project/creating-the-statefulset.md) — write the StatefulSet that runs the database. *(coming soon)*
 - [**Deploying and Validating the StatefulSet**](docs/project/deploying-the-statefulset.md) — deploy the database, and check that it works. *(coming soon)*
