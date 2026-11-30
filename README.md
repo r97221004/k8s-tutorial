@@ -148,7 +148,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Passing ConfigMaps as Environment Variables**](docs/configmaps-secrets/configmaps-as-env-vars.md) — hand a ConfigMap's values to a container as environment variables, and see why a change doesn't reach a running Pod.
 - [**Mounting ConfigMaps as Volumes**](docs/configmaps-secrets/configmaps-as-volumes.md) — mount a ConfigMap as files, and watch a change reach a running Pod.
 - [**Introduction to Secrets**](docs/configmaps-secrets/introduction-to-secrets.md) — how Secrets differ from ConfigMaps, and why base64 isn't encryption.
-- [**Passing Secrets as Environment Variables**](docs/configmaps-secrets/secrets-as-env-vars.md) — hand a Secret's values to a container as environment variables, and what that exposes. *(coming soon)*
+- [**Passing Secrets as Environment Variables**](docs/configmaps-secrets/secrets-as-env-vars.md) — hand a Secret's values to a container as environment variables, and what that exposes.
 - [**Mounting Secrets as Volumes**](docs/configmaps-secrets/secrets-as-volumes.md) — mount a Secret as files, with tight permissions, kept in memory on the node. *(coming soon)*
 
 **Part 12 — Core Objects**
