@@ -190,7 +190,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Creating a Google Cloud Platform (GCP) Account**](docs/gke-project/gcp-account.md) — set up the Google Cloud account the project runs in.
 - [**Overview of Project Costs**](docs/gke-project/project-costs.md) — what the project costs, and how to keep it low.
 - [**Overview of GCP's UI Console**](docs/gke-project/gcp-console.md) — find your way around the Google Cloud console.
-- [**Installing the gcloud CLI**](docs/gke-project/gcloud-cli.md) — install and set up Google Cloud's command-line tool. *(coming soon)*
+- [**Installing the gcloud CLI**](docs/gke-project/gcloud-cli.md) — install and set up Google Cloud's command-line tool.
 - [**Exploring the GKE UI Console**](docs/gke-project/gke-console.md) — look around the Google Kubernetes Engine pages of the console. *(coming soon)*
 - [**Creating a GKE Cluster**](docs/gke-project/creating-gke-cluster.md) — create the Google Kubernetes Engine cluster. *(coming soon)*
 - [**Connecting kubectl and GKE**](docs/gke-project/connecting-kubectl.md) — point kubectl at the GKE cluster. *(coming soon)*
