@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const { getColor } = require('./utils');
 const { rootRouter } = require('./routes/root');
 const { apiRouter } = require('./routes/api');
@@ -24,11 +25,30 @@ if (delayStartup) {
 }
 
 let server;
-setTimeout(() => {
+
+// Connect to MongoDB first, and only then start taking requests.
+// Without a database, color-api can't do its job, so it exits, and Kubernetes restarts it.
+const start = async () => {
+  const dbUrl = process.env.DB_URL;
+  if (!dbUrl) {
+    console.error('DB_URL is not set');
+    process.exit(1);
+  }
+
+  try {
+    await mongoose.connect(dbUrl);
+    console.log('Connected to MongoDB'); // never log DB_URL: it holds the password
+  } catch (error) {
+    console.error(`Could not connect to MongoDB: ${error.message}`);
+    process.exit(1);
+  }
+
   server = app.listen(port, () => {
     console.log(`color-api listening on port ${port} (color: ${getColor()})`);
   });
-}, startupDelayMs);
+};
+
+setTimeout(start, startupDelayMs);
 
 // As PID 1, Node ignores stop signals it doesn't handle.
 // SIGTERM: Kubernetes and `docker stop`. SIGINT: Ctrl+C.
@@ -36,8 +56,12 @@ for (const signal of ['SIGTERM', 'SIGINT']) {
   process.on(signal, () => {
     console.log(`${signal} received, shutting down`);
     if (!server) {
-      process.exit(0); // still in the startup delay: nothing to close
+      process.exit(0); // still starting: nothing to close
     }
-    server.close(() => process.exit(0));
+    // Stop taking requests, let the ones in flight finish, then close the database connection.
+    server.close(async () => {
+      await mongoose.disconnect();
+      process.exit(0);
+    });
   });
 }
