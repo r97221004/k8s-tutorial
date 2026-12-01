@@ -187,7 +187,7 @@ Two machines, plus basic shell and container familiarity:
 **Part 16 — Project: Color API on GKE**
 
 - [**GKE Project Overview**](docs/gke-project/project-overview.md) — what the project builds on Google Cloud, and how it differs from the earlier labs.
-- [**Creating a Google Cloud Platform (GCP) Account**](docs/gke-project/gcp-account.md) — set up the Google Cloud account the project runs in. *(coming soon)*
+- [**Creating a Google Cloud Platform (GCP) Account**](docs/gke-project/gcp-account.md) — set up the Google Cloud account the project runs in.
 - [**Overview of Project Costs**](docs/gke-project/project-costs.md) — what the project costs, and how to keep it low. *(coming soon)*
 - [**Overview of GCP's UI Console**](docs/gke-project/gcp-console.md) — find your way around the Google Cloud console. *(coming soon)*
 - [**Installing the gcloud CLI**](docs/gke-project/gcloud-cli.md) — install and set up Google Cloud's command-line tool. *(coming soon)*
