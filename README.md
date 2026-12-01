@@ -159,7 +159,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Creating the StatefulSet**](docs/project/creating-the-statefulset.md) — write the StatefulSet that runs the database.
 - [**Deploying and Validating the StatefulSet**](docs/project/deploying-the-statefulset.md) — deploy the database, and check that it works.
 - [**Testing Scaling the StatefulSet**](docs/project/scaling-the-statefulset.md) — scale the database's StatefulSet, and see what happens.
-- [**Color API v2.0: Refactoring the Code**](docs/project/color-api-v2-refactoring.md) — restructure color-api's code, ready for a database. *(coming soon)*
+- [**Color API v2.0: Refactoring the Code**](docs/project/color-api-v2-refactoring.md) — restructure color-api's code, ready for a database.
 - [**Color API v2.0: Persisting Data in MongoDB**](docs/project/color-api-v2-persisting-data.md) — store color-api's data in MongoDB. *(coming soon)*
 - [**Color API v2.0: Database Connection Logic**](docs/project/color-api-v2-database-connection.md) — connect color-api to the database. *(coming soon)*
 - [**Color API v2.0: Routes for Business Logic**](docs/project/color-api-v2-routes.md) — add the routes that use the database. *(coming soon)*
