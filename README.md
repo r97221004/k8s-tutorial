@@ -157,7 +157,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Creating Database Credentials**](docs/project/database-credentials.md) — create the credentials the database and the app will use.
 - [**Creating the Headless Service and ConfigMaps**](docs/project/headless-service-and-configmaps.md) — create the database's headless Service and its ConfigMaps.
 - [**Creating the StatefulSet**](docs/project/creating-the-statefulset.md) — write the StatefulSet that runs the database.
-- [**Deploying and Validating the StatefulSet**](docs/project/deploying-the-statefulset.md) — deploy the database, and check that it works. *(coming soon)*
+- [**Deploying and Validating the StatefulSet**](docs/project/deploying-the-statefulset.md) — deploy the database, and check that it works.
 - [**Testing Scaling the StatefulSet**](docs/project/scaling-the-statefulset.md) — scale the database's StatefulSet, and see what happens. *(coming soon)*
 - [**Color API v2.0: Refactoring the Code**](docs/project/color-api-v2-refactoring.md) — restructure color-api's code, ready for a database. *(coming soon)*
 - [**Color API v2.0: Persisting Data in MongoDB**](docs/project/color-api-v2-persisting-data.md) — store color-api's data in MongoDB. *(coming soon)*
