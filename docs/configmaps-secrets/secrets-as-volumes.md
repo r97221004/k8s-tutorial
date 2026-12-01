@@ -197,4 +197,4 @@ Both Pods run `sleep`, which doesn't handle `SIGTERM`, so this takes about 30 se
 
 ---
 
-[← Passing Secrets as Environment Variables](secrets-as-env-vars.md) · [↑ Contents](../../README.md) · [Scheduling, Taints & Tolerations →](../core-objects/scheduling.md)
+[← Passing Secrets as Environment Variables](secrets-as-env-vars.md) · [↑ Contents](../../README.md) · [Project Overview →](../project/project-overview.md)

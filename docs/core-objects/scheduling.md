@@ -193,4 +193,4 @@ kubectl taint node "$NODE" dedicated=lab:NoSchedule-
 
 ---
 
-[← Mounting Secrets as Volumes](../configmaps-secrets/secrets-as-volumes.md) · [↑ Contents](../../README.md) · [DaemonSet (intro) →](daemonset.md)
+[← Project Wrap-Up and Clean-Up](../project/wrap-up-and-clean-up.md) · [↑ Contents](../../README.md) · [DaemonSet (intro) →](daemonset.md)
