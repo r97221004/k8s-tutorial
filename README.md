@@ -183,3 +183,34 @@ Two machines, plus basic shell and container familiarity:
 
 - [**Service Discovery & DNS**](docs/networking/dns.md) — find Pods by name.
 - [**Ingress**](docs/networking/ingress.md) — route external traffic by host/path.
+
+**Part 16 — Project: Color API on GKE**
+
+- [**GKE Project Overview**](docs/gke-project/project-overview.md) — what the project builds on Google Cloud, and how it differs from the earlier labs. *(coming soon)*
+- [**Creating a Google Cloud Platform (GCP) Account**](docs/gke-project/gcp-account.md) — set up the Google Cloud account the project runs in. *(coming soon)*
+- [**Overview of Project Costs**](docs/gke-project/project-costs.md) — what the project costs, and how to keep it low. *(coming soon)*
+- [**Overview of GCP's UI Console**](docs/gke-project/gcp-console.md) — find your way around the Google Cloud console. *(coming soon)*
+- [**Installing the gcloud CLI**](docs/gke-project/gcloud-cli.md) — install and set up Google Cloud's command-line tool. *(coming soon)*
+- [**Exploring the GKE UI Console**](docs/gke-project/gke-console.md) — look around the Google Kubernetes Engine pages of the console. *(coming soon)*
+- [**Creating a GKE Cluster**](docs/gke-project/creating-gke-cluster.md) — create the Google Kubernetes Engine cluster. *(coming soon)*
+- [**Connecting kubectl and GKE**](docs/gke-project/connecting-kubectl.md) — point kubectl at the GKE cluster. *(coming soon)*
+- [**Deploying an Nginx-based Website**](docs/gke-project/nginx-website.md) — deploy a first app to GKE. *(coming soon)*
+- [**Exploring Storage Classes in GKE**](docs/gke-project/storage-classes.md) — the storage classes GKE provides. *(coming soon)*
+- [**Exploring API Resources in GKE**](docs/gke-project/api-resources.md) — the API resources available on GKE. *(coming soon)*
+- [**Creating Database Credentials for MongoDB**](docs/gke-project/database-credentials.md) — create MongoDB's credentials on GKE. *(coming soon)*
+- [**Deploying the MongoDB StatefulSet, Part 1**](docs/gke-project/mongodb-statefulset-1.md) — deploy MongoDB on GKE, part 1. *(coming soon)*
+- [**Deploying the MongoDB StatefulSet, Part 2**](docs/gke-project/mongodb-statefulset-2.md) — deploy MongoDB on GKE, part 2. *(coming soon)*
+- [**Deploying the MongoDB StatefulSet, Part 3**](docs/gke-project/mongodb-statefulset-3.md) — deploy MongoDB on GKE, part 3. *(coming soon)*
+- [**Deploying the Color API Application**](docs/gke-project/deploying-color-api.md) — deploy color-api on GKE. *(coming soon)*
+- [**Creating a LoadBalancer Service for External Access**](docs/gke-project/loadbalancer-service.md) — expose color-api with a LoadBalancer Service. *(coming soon)*
+- [**Color API v2.1.0-dev: Exposing Prometheus Metrics**](docs/gke-project/color-api-v2-1-metrics.md) — add Prometheus metrics to color-api. *(coming soon)*
+- [**Customizing Database Deployments**](docs/gke-project/customizing-database-deployments.md) — customize the database's deployment per environment. *(coming soon)*
+- [**Deploying the Prod Overlay and Customizing the Dev Color API Image**](docs/gke-project/prod-overlay-dev-image.md) — deploy the production overlay, and customize the development image. *(coming soon)*
+- [**Denying All Ingress and Allowing Traffic Between Color API and MongoDB**](docs/gke-project/network-policies.md) — lock down traffic between Pods with NetworkPolicies. *(coming soon)*
+- [**Allowing External Traffic into Color API Pods**](docs/gke-project/allowing-external-traffic.md) — let outside traffic reach color-api again. *(coming soon)*
+- [**Registering Our Website Domain**](docs/gke-project/registering-domain.md) — register a domain for the project. *(coming soon)*
+- [**Allocating Static IPs for Ingress**](docs/gke-project/static-ips.md) — reserve static IP addresses for Ingress. *(coming soon)*
+- [**Creating Ingress Objects**](docs/gke-project/ingress-objects.md) — route web traffic to color-api with Ingress. *(coming soon)*
+- [**Creating Managed TLS Certificates**](docs/gke-project/managed-tls-certificates.md) — serve the site over HTTPS with Google-managed certificates. *(coming soon)*
+- [**Testing Ingress Traffic from the Web**](docs/gke-project/testing-ingress-traffic.md) — test traffic from the web to the color-api Pods. *(coming soon)*
+- [**Project Cleanup**](docs/gke-project/project-cleanup.md) — delete everything the project created, so it stops costing money. *(coming soon)*

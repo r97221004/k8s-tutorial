@@ -216,4 +216,4 @@ The `web` Ingress stays up by default — later chapters don't need it, so delet
 
 ---
 
-[← Service Discovery & DNS](dns.md) · [↑ Contents](../../README.md)
+[← Service Discovery & DNS](dns.md) · [↑ Contents](../../README.md) · [GKE Project Overview →](../gke-project/project-overview.md)
