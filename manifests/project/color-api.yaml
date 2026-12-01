@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: color-api
+  labels:
+    app: color-api
+spec:
+  replicas: 2                                 # stateless: any number can share the database
+  selector:
+    matchLabels:
+      app: color-api
+  template:
+    metadata:
+      labels:
+        app: color-api
+    spec:
+      containers:
+        - name: color-api
+          image: <YOUR_DOCKERHUB_USER>/color-api:2.0.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_USER                   # color-api's own user, never the administrator
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-colordb-creds
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-colordb-creds
+                  key: password
+            - name: DB_HOST                   # the one MongoDB Pod, by name
+              value: mongodb-ss-0.mongodb-svc.default.svc.cluster.local
+            - name: DB_PORT
+              value: "27017"
+            - name: DB_NAME
+              value: colordb
+            - name: DB_URL                    # built from the five above, inside the container
+              value: mongodb://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(DB_NAME)
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          readinessProbe:                     # no traffic until connected and listening
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 3

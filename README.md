@@ -163,7 +163,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Color API v2.0: Persisting Data in MongoDB**](docs/project/color-api-v2-persisting-data.md) — store color-api's data in MongoDB.
 - [**Color API v2.0: Database Connection Logic**](docs/project/color-api-v2-database-connection.md) — connect color-api to the database.
 - [**Color API v2.0: Routes for Business Logic**](docs/project/color-api-v2-routes.md) — add the routes that use the database.
-- [**Deploying the New Color API Version**](docs/project/deploying-color-api-v2.md) — deploy color-api v2.0 against the database. *(coming soon)*
+- [**Deploying the New Color API Version**](docs/project/deploying-color-api-v2.md) — deploy color-api v2.0 against the database.
 - [**Project Wrap-Up and Clean-Up**](docs/project/wrap-up-and-clean-up.md) — look back at the project, and remove everything it created. *(coming soon)*
 
 **Part 13 — Core Objects**
