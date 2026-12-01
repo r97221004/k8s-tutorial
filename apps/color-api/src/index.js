@@ -14,6 +14,8 @@ console.log(
   `Delay startup: ${delayStartup}, fail liveness: ${failLiveness}, fail readiness: ${failReadiness}`
 );
 
+app.use(express.json()); // parse JSON request bodies into req.body
+
 app.use('/', rootRouter);
 app.use('/api', apiRouter);
 app.use('/', healthRouter);
