@@ -43,7 +43,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: nginx:1.27.0
+          image: nginx:1.27
           resources:
             requests:             # what Autopilot bills, and reserves on a node
               memory: "128Mi"
@@ -77,11 +77,12 @@ spec:
       targetPort: 80
 ```
 
-`type: LoadBalancer` asks the cluster for a load balancer outside it, with an address of its own. On `node-1`, nothing could provide one, so the Service's `EXTERNAL-IP` stayed `<pending>`, as [What Are Services](../services/what-are-services.md) showed. GKE is wired into Google Cloud, so here it creates one.
+`type: LoadBalancer` asks the cluster for a load balancer outside it, with an address of its own. On `node-1`, nothing could provide one, so the Service's `EXTERNAL-IP` stayed `<pending>`, as [What Are Services](../services/what-are-services.md#loadbalancer-on-a-bare-kubeadm-cluster) showed. GKE is wired into Google Cloud, so here it creates one.
 
 ### ClusterIP, NodePort, or LoadBalancer?
 
-If you know the three types well, skip ahead to [Deploy it](#3-deploy-it).
+<details>
+<summary>The three types side by side, if you'd like a refresher</summary>
 
 Without the `type` line, this would be a ClusterIP Service, the default. With `type: NodePort`, it would be the kind [NodePort Services](../services/nodeport-services.md) used on `node-1`. The three differ in who can reach the Pods, and how:
 
@@ -96,50 +97,33 @@ config:
     edgeLabelBackground: '#475569'
   themeCSS: |
     .edgeLabel, .edgeLabel p, .edgeLabel span { color: #FFFFFF !important; }
-  flowchart:
-    wrappingWidth: 400
 ---
-flowchart TB
+flowchart LR
     subgraph cip["ClusterIP"]
         direction TB
         cuser["👥 Internet"]
-        subgraph ccluster["GKE cluster"]
-            direction TB
-            cclient["📦 Another Pod"]
-            csvc["🔀 Service<br/>ClusterIP"]
-            cpod["📦 nginx Pod"]
-            cclient --> csvc --> cpod
-        end
+        cclient["📦 Another Pod"]
+        csvc["🔀 Service"]
+        cpod["📦 nginx Pod"]
         cuser -.-x|no way in| csvc
+        cclient --> csvc --> cpod
     end
     subgraph np["NodePort"]
         direction TB
         nuser["👥 Internet"]
-        subgraph ncluster["GKE cluster"]
-            direction TB
-            nclient["📦 Another Pod"]
-            nnode["🖥️ A node<br/>node IP : node port"]
-            nsvc["🔀 Service<br/>ClusterIP too"]
-            npod["📦 nginx Pod"]
-            nclient --> nsvc --> npod
-            nnode --> nsvc
-        end
-        nuser -->|"must know<br/>a node's IP"| nnode
+        nnode["🖥️ Any node<br/>node IP : node port"]
+        nsvc["🔀 Service"]
+        npod["📦 nginx Pod"]
+        nuser -->|"must know<br/>a node's IP"| nnode --> nsvc --> npod
     end
     subgraph lb["LoadBalancer"]
         direction TB
         luser["👥 Internet"]
-        glb["⚖️ Google Cloud load balancer<br/>external IP, port 80"]
-        subgraph lcluster["GKE cluster"]
-            direction TB
-            lclient["📦 Another Pod"]
-            lnode["🖥️ A node"]
-            lsvc["🔀 Service<br/>ClusterIP too"]
-            lpod["📦 nginx Pod"]
-            lclient --> lsvc --> lpod
-            lnode --> lsvc
-        end
-        luser --> glb --> lnode
+        glb["⚖️ Load balancer<br/>external IP"]
+        lnode["🖥️ A node"]
+        lsvc["🔀 Service"]
+        lpod["📦 nginx Pod"]
+        luser --> glb --> lnode --> lsvc --> lpod
     end
     cip ~~~ np ~~~ lb
 
@@ -148,18 +132,16 @@ flowchart TB
     classDef tgt fill:#0F172A,stroke:#16A34A,stroke-width:2px,color:#FFFFFF
     classDef cloud fill:#0F172A,stroke:#DC2626,stroke-width:3px,color:#FFFFFF
     class cuser,nuser,luser,csvc,nsvc,lsvc ctrl
-    class cpod,npod,lpod,cclient,nclient,lclient eng
+    class cpod,npod,lpod,cclient eng
     class nnode,lnode tgt
     class glb cloud
 
     style cip fill:#0B1120,stroke:#2563EB,color:#F1F5F9,fillStyle:solid
     style np fill:#0B1120,stroke:#2563EB,color:#F1F5F9,fillStyle:solid
     style lb fill:#0B1120,stroke:#2563EB,color:#F1F5F9,fillStyle:solid
-    style ccluster fill:#1E293B,stroke:#334155,stroke-dasharray:5 5,color:#F1F5F9,fillStyle:solid
-    style ncluster fill:#1E293B,stroke:#334155,stroke-dasharray:5 5,color:#F1F5F9,fillStyle:solid
-    style lcluster fill:#1E293B,stroke:#334155,stroke-dasharray:5 5,color:#F1F5F9,fillStyle:solid
-    style glb fillStyle:solid
 ```
+
+In every column, everything below the Internet is inside the cluster, except the load balancer, which Google Cloud runs outside it.
 
 Each type builds on the one before it:
 
@@ -174,6 +156,8 @@ So a LoadBalancer Service still gets a NodePort and a ClusterIP, and Pods inside
 | **What GKE creates in Google Cloud** | Nothing | Nothing; you open the firewall yourself | A load balancer: a forwarding rule and firewall rules |
 | **Costs** | Nothing extra | Nothing extra | The load balancer, by the hour, plus its traffic |
 | **Use it for** | Traffic between apps in the cluster, like color-api to MongoDB | Tests, or a cluster without a load balancer, like `node-1` | What the internet should reach directly |
+
+</details>
 
 For the real app, the project uses two of them: ClusterIP for MongoDB, which only color-api should reach, and a way in from the internet for color-api.
 
@@ -217,10 +201,10 @@ The change was made to the Deployment, before any Pod was created, and the Deplo
 
 ```bash
 kubectl get deployment nginx \
-  -o jsonpath='{.metadata.annotations.autopilot\.gke\.io/resource-adjustment}' | python3 -m json.tool
+  -o jsonpath='{.metadata.annotations.autopilot\.gke\.io/resource-adjustment}'; echo
 ```
 
-It prints a JSON document with two parts: `input`, the resources as you wrote them, and `output`, the ones above, with `"modified": true`. When a Pod costs more than its manifest suggests, this annotation is the first place to look. To make the two agree, write requests that already meet Autopilot's rules: here, `memory: "205Mi"` or more. The rules can change between versions; [GKE's Autopilot resource requests page](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests) has the current ones.
+It prints a JSON document, on one line (pipe it to `jq` or `python3 -m json.tool`, if you have either, to spread it out) with two parts: `input`, the resources as you wrote them, and `output`, the ones above, with `"modified": true`. When a Pod costs more than its manifest suggests, this annotation is the first place to look. To make the two agree, write requests that already meet Autopilot's rules: here, `memory: "205Mi"` or more. The rules can change between versions; [GKE's Autopilot resource requests page](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests) has the current ones.
 
 The limits stayed as written: `500m` CPU and `256Mi` memory, above the requests. On this version, Autopilot lets a Pod use more than it requests, as on `node-1`, when the node has room.
 
@@ -256,11 +240,11 @@ Two things about the other two addresses every `LoadBalancer` Service has. The C
 
 ## 6. What GKE created in Google Cloud
 
-The load balancer isn't a Kubernetes object. GKE created it in your Google Cloud project, as a forwarding rule, with three firewall rules:
+The load balancer isn't a Kubernetes object. GKE created it in your Google Cloud project, as a forwarding rule, with firewall rules:
 
 - **A forwarding rule**: the external IP and port, pointing at the nodes. `gcloud compute forwarding-rules list` shows it.
 - **A firewall rule that allows** anyone, `0.0.0.0/0`, to reach port `80`.
-- **A firewall rule that denies** everything else sent to the load balancer's address, so only the Service's port is open.
+- **On recent versions, a firewall rule that denies** everything else sent to the load balancer's address, so only the Service's port is open.
 - **A firewall rule for health checks**, letting Google's health checkers reach the nodes, to see which ones can take traffic.
 
 You didn't write any of these, and you don't delete them by hand: the Service owns them. Delete the Service, and GKE removes them. Until then, they're billed, by the hour, as [Overview of Project Costs](project-costs.md) said: a forwarding rule costs money whether anyone uses it or not.
@@ -290,7 +274,7 @@ gcloud compute forwarding-rules list
 Listed 0 items.
 ```
 
-GKE removes the forwarding rule and the firewall rules within seconds of the Service being deleted. If it's still listed, wait a moment and check again. The node stays: it was there before nginx, for GKE's own Pods, and isn't billed as a VM.
+GKE removes the forwarding rule and the firewall rules within a minute or so of the Service being deleted. If it's still listed, wait a moment and check again. The node stays: it was there before nginx, for GKE's own Pods, and isn't billed as a VM.
 
 ## Best practices
 
