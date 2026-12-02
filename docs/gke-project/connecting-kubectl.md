@@ -112,10 +112,11 @@ kubectl get nodes
 
 ```text
 gke_color-api-gke-482910_asia-east1_demo-cluster
-No resources found
+NAME                                                  STATUS   ROLES    AGE   VERSION
+gk3-demo-cluster-nap-ek-standard-8-12-ffcb8f88-kkht   Ready    <none>   17m   v1.37.1-gke.1552000
 ```
 
-No nodes yet, as [Creating a GKE Cluster](creating-gke-cluster.md#3-check-it) explained: Autopilot adds one when the first Pod needs it. If something of yours already runs in the cluster, you'll see nodes here instead. Either way, what matters is that `kubectl` answers, from your laptop, about a cluster in Google Cloud. An error, not `No resources found`, means it couldn't reach the cluster. Every `kubectl` command from the earlier parts works the same way from here on.
+That's the node Autopilot added for GKE's own Pods, as [Creating a GKE Cluster](creating-gke-cluster.md#3-check-it) explained. Your node names, and how many there are, will differ. What matters is that `kubectl` answers, from your laptop, about a cluster in Google Cloud. Every `kubectl` command from the earlier parts works the same way from here on.
 
 ## 5. More than one cluster
 

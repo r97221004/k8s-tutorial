@@ -92,13 +92,15 @@ gcloud container clusters list
 ```
 
 ```text
-NAME          LOCATION    MASTER_VERSION       MASTER_IP     MACHINE_TYPE  NODE_VERSION  NUM_NODES  STATUS   STACK_TYPE
-demo-cluster  asia-east1  1.37.1-gke.1552000   203.0.113.10                              0          RUNNING  IPV4
+NAME          LOCATION    MASTER_VERSION      MASTER_IP     MACHINE_TYPE   NODE_VERSION        NUM_NODES  STATUS   STACK_TYPE
+demo-cluster  asia-east1  1.37.1-gke.1552000  203.0.113.10  ek-standard-8  1.37.1-gke.1552000  1          RUNNING  IPV4
 ```
 
-Your version and address will differ. `RUNNING` is what matters.
+Your version, address, and machine type will differ. `RUNNING` is what matters.
 
-`NUM_NODES` is `0`, and `MACHINE_TYPE` and `NODE_VERSION` are empty. That's normal for a new Autopilot cluster. The control plane is run by Google, outside your project, so the cluster doesn't need a node of yours until a Pod does. When the first Pod is created, it stays `Pending` for a minute or two while Autopilot adds a node for it. Autopilot picks the node's machine type itself, and adds and removes nodes as Pods need them. You don't manage them, or pay for them as VMs: Autopilot bills the Pods you run, not the nodes.
+There's a node already, though no Pod of yours is running. GKE runs Pods of its own in every cluster, in `kube-system` and `gmp-system`: DNS, logging and metrics agents, storage drivers. Autopilot adds a node for them a few minutes after the cluster is created. Check right after creating it, and you may see `0` nodes, with `MACHINE_TYPE` and `NODE_VERSION` empty; run the command again a few minutes later.
+
+Autopilot picks the node's machine type itself, and adds and removes nodes as Pods need them. You don't manage them, or pay for them as VMs: Autopilot bills the Pods you run, not the nodes.
 
 The nodes it adds still count against the trial's vCPU limit, from [Creating a Google Cloud Platform (GCP) Account](gcp-account.md#1-sign-up): you don't choose them, but they're VMs in your project. This project's Pods are small, so they should stay under it. If you ever see Pods stuck in `Pending`, with a quota error in their events, that's the likely cause: search for `Quotas` in the console to find the **Quotas & System Limits** page, which shows what you're using.
 
