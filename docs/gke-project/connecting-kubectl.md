@@ -54,7 +54,7 @@ On a laptop that has never used `kubectl`, there's no kubeconfig yet:
 error: current-context is not set
 ```
 
-If you've used a local cluster, like Docker Desktop's or minikube, you'll see its name instead. Either way, it isn't the GKE cluster yet.
+If this machine's `kubectl` already reaches another cluster, like the kubeadm one, you'll see its context's name instead, such as `kubernetes-admin@kubernetes`. Either way, it isn't the GKE cluster yet.
 
 ## 3. Get the cluster's credentials
 
@@ -128,24 +128,24 @@ kubectl config current-context
 ```
 
 ```text
-docker-desktop
 gke_color-api-gke-482910_asia-east1_demo-cluster
+kubernetes-admin@kubernetes
 gke_color-api-gke-482910_asia-east1_demo-cluster
 ```
 
-The first two lines are the contexts; the last is the current one: `get-credentials` switched to GKE. `docker-desktop` is Docker Desktop's built-in cluster, there if you've turned it on; yours may list others, or none. The kubeadm cluster from [Part 2](../cluster-setup/before-you-start.md) isn't here: its `kubectl` runs on the node, with a config file of its own.
+The first two lines are the contexts; the last is the current one: `get-credentials` switched to GKE. `kubernetes-admin@kubernetes` is the name kubeadm gives its cluster's context, so it's the kubeadm cluster from [Part 2](../cluster-setup/before-you-start.md). You'll only see it if this machine's `kubectl` also reaches that cluster; if it runs on the node alone, as Part 2 set it up, it has a config file of its own there. Yours may list other contexts, or none.
 
 Without `-o name`, `get-contexts` prints a table, with a `*` in front of the current context. GKE's long names repeat in three of its columns, though, so in most terminals the table is too wide, and wraps.
 
 Switch with `use-context`, using a name from the list. Back to the local cluster, and then to GKE again:
 
 ```bash
-kubectl config use-context docker-desktop
+kubectl config use-context kubernetes-admin@kubernetes
 kubectl config use-context gke_color-api-gke-482910_asia-east1_demo-cluster
 ```
 
 ```text
-Switched to context "docker-desktop".
+Switched to context "kubernetes-admin@kubernetes".
 Switched to context "gke_color-api-gke-482910_asia-east1_demo-cluster".
 ```
 
