@@ -186,7 +186,7 @@ Two machines, plus basic shell and container familiarity:
 
 **Part 16 — Kustomize**
 
-- [**Introduction to Kustomize**](docs/kustomize/introduction-to-kustomize.md) — what Kustomize is, and the problem it solves. *(coming soon)*
+- [**Introduction to Kustomize**](docs/kustomize/introduction-to-kustomize.md) — what Kustomize is, and the problem it solves.
 - [**Our First Kustomize Project**](docs/kustomize/first-kustomize-project.md) — build and apply a first kustomization. *(coming soon)*
 - [**Bases and Overlays**](docs/kustomize/bases-and-overlays.md) — one base, and a set of changes per environment. *(coming soon)*
 - [**Creating the Dev and Prod Overlays**](docs/kustomize/dev-and-prod-overlays.md) — create dev and prod overlays on one base. *(coming soon)*
