@@ -194,7 +194,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Exploring the GKE UI Console**](docs/gke-project/gke-console.md) — look around the Google Kubernetes Engine pages of the console.
 - [**Creating a GKE Cluster**](docs/gke-project/creating-gke-cluster.md) — create the Google Kubernetes Engine cluster.
 - [**Connecting kubectl and GKE**](docs/gke-project/connecting-kubectl.md) — point kubectl at the GKE cluster.
-- [**Deploying an Nginx-based Website**](docs/gke-project/nginx-website.md) — deploy a first app to GKE. *(coming soon)*
+- [**Deploying an Nginx-based Website**](docs/gke-project/nginx-website.md) — deploy a first app to GKE.
 - [**Exploring Storage Classes in GKE**](docs/gke-project/storage-classes.md) — the storage classes GKE provides. *(coming soon)*
 - [**Exploring API Resources in GKE**](docs/gke-project/api-resources.md) — the API resources available on GKE. *(coming soon)*
 - [**Creating Database Credentials for MongoDB**](docs/gke-project/database-credentials.md) — create MongoDB's credentials on GKE. *(coming soon)*

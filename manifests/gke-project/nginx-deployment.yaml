@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27.0
+          resources:
+            requests:             # what Autopilot bills, and reserves on a node
+              memory: "128Mi"
+              cpu: "200m"
+            limits:               # the most the container may use
+              memory: "256Mi"
+              cpu: "500m"
+          ports:
+            - containerPort: 80
