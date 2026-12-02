@@ -120,27 +120,38 @@ That's the node Autopilot added for GKE's own Pods, as [Creating a GKE Cluster](
 
 ## 5. More than one cluster
 
-If you have other contexts, like a local cluster, `kubectl` now holds them side by side:
+If you have other contexts, like a local cluster, `kubectl` now holds them side by side. If you only ever have this one cluster, there's nothing to switch, and `get-credentials` already selected it: skip ahead to the best practices. Otherwise, list the contexts' names, and see which one is current:
 
 ```bash
 kubectl config get-contexts -o name
+kubectl config current-context
 ```
 
 ```text
 docker-desktop
 gke_color-api-gke-482910_asia-east1_demo-cluster
+gke_color-api-gke-482910_asia-east1_demo-cluster
 ```
 
-Without `-o name`, the list has more columns, and a `*` in the first marks the current one; `kubectl config current-context` says the same. Switch with `use-context`, using a name from the list:
+The first two lines are the contexts; the last is the current one: `get-credentials` switched to GKE. `docker-desktop` is Docker Desktop's built-in cluster, there if you've turned it on; yours may list others, or none. The kubeadm cluster from [Part 2](../cluster-setup/before-you-start.md) isn't here: its `kubectl` runs on the node, with a config file of its own.
+
+Without `-o name`, `get-contexts` prints a table, with a `*` in front of the current context. GKE's long names repeat in three of its columns, though, so in most terminals the table is too wide, and wraps.
+
+Switch with `use-context`, using a name from the list. Back to the local cluster, and then to GKE again:
 
 ```bash
 kubectl config use-context docker-desktop
 kubectl config use-context gke_color-api-gke-482910_asia-east1_demo-cluster
 ```
 
-Every `kubectl` command acts on the current context, so check it before anything that changes things: an `apply` or a `delete` meant for a local cluster lands in GKE just as readily. To run a single command against another cluster without switching, add `--context <NAME>`.
+```text
+Switched to context "docker-desktop".
+Switched to context "gke_color-api-gke-482910_asia-east1_demo-cluster".
+```
 
-If you only ever have this one cluster, there's nothing to switch, and `get-credentials` already selected it.
+The choice is saved in `~/.kube/config`, so it lasts: new terminals, and later sessions, use the same context until you switch again. Every `kubectl` command acts on it, so check it before anything that changes things, with `kubectl config current-context`. An `apply` or a `delete` meant for a local cluster lands in GKE just as readily. To run a single command against another cluster without switching, add `--context <NAME>`.
+
+**k9s follows too.** If you have [k9s](../cluster-setup/k9s.md) on your laptop as well, it reads the same `~/.kube/config`, and opens on the current context, so after a `use-context`, the next k9s you start shows the other cluster. One that's already open stays on the cluster it started with; quit it and start it again. Inside k9s, `:ctx` lists the contexts, and **Enter** on one switches to it; that also changes the current context for `kubectl`. To open k9s on a cluster without changing the current context, start it with `k9s --context <NAME>`.
 
 ## Best practices
 
