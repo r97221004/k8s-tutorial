@@ -192,7 +192,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Overview of GCP's UI Console**](docs/gke-project/gcp-console.md) — find your way around the Google Cloud console.
 - [**Installing the gcloud CLI**](docs/gke-project/gcloud-cli.md) — install and set up Google Cloud's command-line tool.
 - [**Exploring the GKE UI Console**](docs/gke-project/gke-console.md) — look around the Google Kubernetes Engine pages of the console.
-- [**Creating a GKE Cluster**](docs/gke-project/creating-gke-cluster.md) — create the Google Kubernetes Engine cluster. *(coming soon)*
+- [**Creating a GKE Cluster**](docs/gke-project/creating-gke-cluster.md) — create the Google Kubernetes Engine cluster.
 - [**Connecting kubectl and GKE**](docs/gke-project/connecting-kubectl.md) — point kubectl at the GKE cluster. *(coming soon)*
 - [**Deploying an Nginx-based Website**](docs/gke-project/nginx-website.md) — deploy a first app to GKE. *(coming soon)*
 - [**Exploring Storage Classes in GKE**](docs/gke-project/storage-classes.md) — the storage classes GKE provides. *(coming soon)*
