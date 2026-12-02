@@ -81,8 +81,7 @@ spec:
 
 ### ClusterIP, NodePort, or LoadBalancer?
 
-<details>
-<summary>The three types side by side, if you'd like a refresher</summary>
+If you know the three types well, skip ahead to [Deploy it](#3-deploy-it).
 
 Without the `type` line, this would be a ClusterIP Service, the default. With `type: NodePort`, it would be the kind [NodePort Services](../services/nodeport-services.md) used on `node-1`. The three differ in who can reach the Pods, and how:
 
@@ -120,10 +119,13 @@ flowchart LR
         direction TB
         luser["👥 Internet"]
         glb["⚖️ Load balancer<br/>external IP"]
-        lnode["🖥️ A node"]
+        lnode1["🖥️ Node"]
+        lnode2["🖥️ Node"]
         lsvc["🔀 Service"]
         lpod["📦 nginx Pod"]
-        luser --> glb --> lnode --> lsvc --> lpod
+        luser --> glb
+        glb --> lnode1 & lnode2
+        lnode1 & lnode2 --> lsvc --> lpod
     end
     cip ~~~ np ~~~ lb
 
@@ -133,7 +135,7 @@ flowchart LR
     classDef cloud fill:#0F172A,stroke:#DC2626,stroke-width:3px,color:#FFFFFF
     class cuser,nuser,luser,csvc,nsvc,lsvc ctrl
     class cpod,npod,lpod,cclient eng
-    class nnode,lnode tgt
+    class nnode,lnode1,lnode2 tgt
     class glb cloud
 
     style cip fill:#0B1120,stroke:#2563EB,color:#F1F5F9,fillStyle:solid
@@ -147,7 +149,7 @@ Each type builds on the one before it:
 
 - **ClusterIP** is the way in for Pods inside the cluster only. The internet has no way in.
 - **NodePort** adds a port, the same on every node, so a client outside can come in through any node's IP. The client has to know a node's IP, and keep up when it changes. On GKE, it does: Autopilot adds and replaces nodes as it sees fit. And the port is closed until you open a firewall rule for it, as on `node-1`.
-- **LoadBalancer** adds a load balancer outside the cluster, with an address of its own. Clients only know that one address; the load balancer keeps track of the nodes, passes the traffic to one of them, and the node hands it to the Service, which sends it to the Pod.
+- **LoadBalancer** adds a load balancer outside the cluster, with an address of its own. Clients only know that one address; the load balancer keeps track of the nodes, however many there are, passes the traffic to one of them, and the node hands it to the Service, which sends it to the Pod.
 
 So a LoadBalancer Service still gets a NodePort and a ClusterIP, and Pods inside the cluster reach nginx as before.
 
@@ -156,8 +158,6 @@ So a LoadBalancer Service still gets a NodePort and a ClusterIP, and Pods inside
 | **What GKE creates in Google Cloud** | Nothing | Nothing; you open the firewall yourself | A load balancer: a forwarding rule and firewall rules |
 | **Costs** | Nothing extra | Nothing extra | The load balancer, by the hour, plus its traffic |
 | **Use it for** | Traffic between apps in the cluster, like color-api to MongoDB | Tests, or a cluster without a load balancer, like `node-1` | What the internet should reach directly |
-
-</details>
 
 For the real app, the project uses two of them: ClusterIP for MongoDB, which only color-api should reach, and a way in from the internet for color-api.
 
