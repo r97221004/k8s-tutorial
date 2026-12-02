@@ -79,19 +79,103 @@ spec:
 
 `type: LoadBalancer` asks the cluster for a load balancer outside it, with an address of its own. On `node-1`, nothing could provide one, so the Service's `EXTERNAL-IP` stayed `<pending>`, as [What Are Services](../services/what-are-services.md) showed. GKE is wired into Google Cloud, so here it creates one.
 
-Without the `type` line, this would be a ClusterIP Service, the default. The two differ in who can reach the Pods:
+### ClusterIP, NodePort, or LoadBalancer?
 
-| | ClusterIP | LoadBalancer |
-|---|---|---|
-| **Reachable from** | Inside the cluster only: other Pods, by name or ClusterIP | Anywhere on the internet, through the external IP |
-| **Addresses** | A ClusterIP | A ClusterIP, a NodePort on every node, and an external IP |
-| **What GKE creates in Google Cloud** | Nothing | A load balancer: a forwarding rule and firewall rules |
-| **Costs** | Nothing extra | The load balancer, by the hour, plus its traffic |
-| **Use it for** | Traffic between apps in the cluster, like color-api to MongoDB | What the internet should reach directly |
+If you know the three types well, skip ahead to [Deploy it](#3-deploy-it).
 
-A LoadBalancer Service is a ClusterIP Service with more on top, not a different kind of thing. Traffic arrives at the external IP, Google's load balancer passes it to one of the nodes, and the node sends it to a Pod, as for any Service. That's why it still gets a ClusterIP, and works inside the cluster too.
+Without the `type` line, this would be a ClusterIP Service, the default. With `type: NodePort`, it would be the kind [NodePort Services](../services/nodeport-services.md) used on `node-1`. The three differ in who can reach the Pods, and how:
 
-For the real app, the project uses both: ClusterIP for MongoDB, which only color-api should reach, and a way in from the internet for color-api.
+```mermaid
+---
+config:
+  look: handDrawn
+  theme: default
+  themeVariables:
+    fontFamily: '"Comic Sans MS", "Comic Sans", "Segoe Print", "Bradley Hand", cursive'
+    lineColor: '#94A3B8'
+    edgeLabelBackground: '#475569'
+  themeCSS: |
+    .edgeLabel, .edgeLabel p, .edgeLabel span { color: #FFFFFF !important; }
+  flowchart:
+    wrappingWidth: 400
+---
+flowchart TB
+    subgraph cip["ClusterIP"]
+        direction TB
+        cuser["👥 Internet"]
+        subgraph ccluster["GKE cluster"]
+            direction TB
+            cclient["📦 Another Pod"]
+            csvc["🔀 Service<br/>ClusterIP"]
+            cpod["📦 nginx Pod"]
+            cclient --> csvc --> cpod
+        end
+        cuser -.-x|no way in| csvc
+    end
+    subgraph np["NodePort"]
+        direction TB
+        nuser["👥 Internet"]
+        subgraph ncluster["GKE cluster"]
+            direction TB
+            nclient["📦 Another Pod"]
+            nnode["🖥️ A node<br/>node IP : node port"]
+            nsvc["🔀 Service<br/>ClusterIP too"]
+            npod["📦 nginx Pod"]
+            nclient --> nsvc --> npod
+            nnode --> nsvc
+        end
+        nuser -->|"must know<br/>a node's IP"| nnode
+    end
+    subgraph lb["LoadBalancer"]
+        direction TB
+        luser["👥 Internet"]
+        glb["⚖️ Google Cloud load balancer<br/>external IP, port 80"]
+        subgraph lcluster["GKE cluster"]
+            direction TB
+            lclient["📦 Another Pod"]
+            lnode["🖥️ A node"]
+            lsvc["🔀 Service<br/>ClusterIP too"]
+            lpod["📦 nginx Pod"]
+            lclient --> lsvc --> lpod
+            lnode --> lsvc
+        end
+        luser --> glb --> lnode
+    end
+    cip ~~~ np ~~~ lb
+
+    classDef ctrl fill:#0F172A,stroke:#2563EB,stroke-width:2px,color:#FFFFFF
+    classDef eng fill:#D97706,stroke:#92400E,stroke-width:3px,color:#FFFFFF
+    classDef tgt fill:#0F172A,stroke:#16A34A,stroke-width:2px,color:#FFFFFF
+    classDef cloud fill:#0F172A,stroke:#DC2626,stroke-width:3px,color:#FFFFFF
+    class cuser,nuser,luser,csvc,nsvc,lsvc ctrl
+    class cpod,npod,lpod,cclient,nclient,lclient eng
+    class nnode,lnode tgt
+    class glb cloud
+
+    style cip fill:#0B1120,stroke:#2563EB,color:#F1F5F9,fillStyle:solid
+    style np fill:#0B1120,stroke:#2563EB,color:#F1F5F9,fillStyle:solid
+    style lb fill:#0B1120,stroke:#2563EB,color:#F1F5F9,fillStyle:solid
+    style ccluster fill:#1E293B,stroke:#334155,stroke-dasharray:5 5,color:#F1F5F9,fillStyle:solid
+    style ncluster fill:#1E293B,stroke:#334155,stroke-dasharray:5 5,color:#F1F5F9,fillStyle:solid
+    style lcluster fill:#1E293B,stroke:#334155,stroke-dasharray:5 5,color:#F1F5F9,fillStyle:solid
+    style glb fillStyle:solid
+```
+
+Each type builds on the one before it:
+
+- **ClusterIP** is the way in for Pods inside the cluster only. The internet has no way in.
+- **NodePort** adds a port, the same on every node, so a client outside can come in through any node's IP. The client has to know a node's IP, and keep up when it changes. On GKE, it does: Autopilot adds and replaces nodes as it sees fit. And the port is closed until you open a firewall rule for it, as on `node-1`.
+- **LoadBalancer** adds a load balancer outside the cluster, with an address of its own. Clients only know that one address; the load balancer keeps track of the nodes, passes the traffic to one of them, and the node hands it to the Service, which sends it to the Pod.
+
+So a LoadBalancer Service still gets a NodePort and a ClusterIP, and Pods inside the cluster reach nginx as before.
+
+| | ClusterIP | NodePort | LoadBalancer |
+|---|---|---|---|
+| **What GKE creates in Google Cloud** | Nothing | Nothing; you open the firewall yourself | A load balancer: a forwarding rule and firewall rules |
+| **Costs** | Nothing extra | Nothing extra | The load balancer, by the hour, plus its traffic |
+| **Use it for** | Traffic between apps in the cluster, like color-api to MongoDB | Tests, or a cluster without a load balancer, like `node-1` | What the internet should reach directly |
+
+For the real app, the project uses two of them: ClusterIP for MongoDB, which only color-api should reach, and a way in from the internet for color-api.
 
 ## 3. Deploy it
 
@@ -164,11 +248,11 @@ curl -s http://203.0.113.25 | grep '<title>'
 <title>Welcome to nginx!</title>
 ```
 
-nginx's default page, from a Pod in Google Cloud, over the internet. No firewall rule opened by hand, unlike the [NodePort](../services/nodeport-services.md#3-why-your-laptop-cant-use-that-address) on `node-1`. If `curl` gets no answer right after the address appears, wait a few seconds and try again.
+nginx's default page, from a Pod in Google Cloud, over the internet. No firewall rule opened by hand, and no node IP to look up, as [section 2](#clusterip-nodeport-or-loadbalancer) said. If `curl` gets no answer right after the address appears, wait a few seconds and try again.
 
 The external IP is **ephemeral**: it belongs to this Service, and if the Service is deleted and created again, it gets a different one. [Allocating Static IPs for Ingress](static-ips.md) reserves addresses that stay.
 
-Two things about the other addresses, from the table in section 2. The ClusterIP, `34.118.230.52`, looks public, but works only inside the cluster: GKE takes Service addresses from a range of its own. And the NodePort, `32239`, goes unused: GKE's load balancer passes traffic to the nodes on port `80` itself.
+Two things about the other two addresses every `LoadBalancer` Service has. The ClusterIP, `34.118.230.52`, looks public, but works only inside the cluster: GKE takes Service addresses from a range of its own. And the NodePort, `32239`, goes unused: GKE's load balancer passes traffic to the nodes on port `80` itself.
 
 ## 6. What GKE created in Google Cloud
 
