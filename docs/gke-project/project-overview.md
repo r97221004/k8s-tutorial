@@ -196,4 +196,4 @@ These are the ideas the project puts into practice:
 
 ---
 
-[← Ingress](../networking/ingress.md) · [↑ Contents](../../README.md) · [Creating a Google Cloud Platform (GCP) Account →](gcp-account.md)
+[← Working with JSON Patches](../kustomize/json-patches.md) · [↑ Contents](../../README.md) · [Creating a Google Cloud Platform (GCP) Account →](gcp-account.md)
