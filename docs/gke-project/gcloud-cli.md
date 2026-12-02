@@ -125,13 +125,13 @@ The Kubernetes Engine API, enabled in [the last chapter](gcp-console.md#3-enable
 
 ## 3. Keep it up to date
 
-`gcloud` is updated often. If you installed it from the archive, update it with:
+`gcloud` is updated often. If you installed it from the archive or the Windows installer, update it with:
 
 ```bash
 gcloud components update
 ```
 
-If you installed it with Homebrew, `apt`, or `dnf`, update it the same way as other packages from that source, instead. On Ubuntu:
+With Homebrew, `brew upgrade --cask gcloud-cli` updates it. With `apt` or `dnf`, update it the same way as other packages from that source, instead. On Ubuntu:
 
 ```bash
 sudo apt-get update && sudo apt-get install --only-upgrade google-cloud-cli
