@@ -212,7 +212,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Exploring Storage Classes in GKE**](docs/gke-project/storage-classes.md) — the storage classes GKE provides.
 - [**Exploring API Resources in GKE**](docs/gke-project/api-resources.md) — the API resources available on GKE.
 - [**Creating Database Credentials for MongoDB**](docs/gke-project/database-credentials.md) — create MongoDB's credentials on GKE.
-- [**Deploying the MongoDB StatefulSet, Part 1**](docs/gke-project/mongodb-statefulset-1.md) — deploy MongoDB on GKE, part 1. *(coming soon)*
+- [**Deploying the MongoDB StatefulSet, Part 1**](docs/gke-project/mongodb-statefulset-1.md) — deploy MongoDB on GKE, part 1.
 - [**Deploying the MongoDB StatefulSet, Part 2**](docs/gke-project/mongodb-statefulset-2.md) — deploy MongoDB on GKE, part 2. *(coming soon)*
 - [**Deploying the MongoDB StatefulSet, Part 3**](docs/gke-project/mongodb-statefulset-3.md) — deploy MongoDB on GKE, part 3. *(coming soon)*
 - [**Deploying the Color API Application**](docs/gke-project/deploying-color-api.md) — deploy color-api on GKE. *(coming soon)*
