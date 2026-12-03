@@ -1,0 +1,38 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+# No namespace: dev and prod share default here, so the names tell them apart.
+namePrefix: dev-
+nameSuffix: -alpha
+
+labels:
+  - includeSelectors: true    # selectors and Pods too: keeps dev's Pods apart from prod's
+    pairs:
+      env: dev
+
+# No images transformation: it would change every nginx image, the
+# reverse proxy's too. The patch below changes only the nginx Deployment.
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: nginx                 # the object to patch, by its name in the base
+      spec:
+        template:
+          spec:
+            containers:
+              - name: nginx         # matches the base's container: merged into it
+                image: nginx:1.28
+                resources:
+                  requests:         # new keys: added
+                    memory: 128Mi
+                    cpu: 100m
+                  limits:
+                    memory: 256Mi   # an existing key: replaced; cpu is kept
+              - name: busybox       # no container by this name: appended
+                image: busybox:1.36.1
+                command: ["sleep", "3600"]
