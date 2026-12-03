@@ -193,7 +193,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Transformations**](docs/kustomize/transformations.md) — change every object in a kustomization at once.
 - [**Working with Transformations**](docs/kustomize/working-with-transformations.md) — use transformations on a real kustomization.
 - [**Generating ConfigMaps**](docs/kustomize/generating-configmaps.md) — generate ConfigMaps from files and literals.
-- [**Generating Secrets**](docs/kustomize/generating-secrets.md) — generate Secrets from files and literals. *(coming soon)*
+- [**Generating Secrets**](docs/kustomize/generating-secrets.md) — generate Secrets, and link them to the objects that use them.
 - [**Introduction to Patching**](docs/kustomize/introduction-to-patching.md) — change parts of objects with patches. *(coming soon)*
 - [**Working with Strategic Merge Patches**](docs/kustomize/strategic-merge-patches.md) — patch objects with strategic merge patches. *(coming soon)*
 - [**Working with JSON Patches**](docs/kustomize/json-patches.md) — patch objects with JSON patches. *(coming soon)*
