@@ -4,6 +4,7 @@ kind: Kustomization
 # No namespace here: the dev and prod folders choose it.
 
 resources:
+  - mongodb-ss.yaml
   - mongodb-svc.yaml
 
 labels:
