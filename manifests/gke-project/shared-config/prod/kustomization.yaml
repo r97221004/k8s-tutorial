@@ -13,7 +13,7 @@ generatorOptions:
 secretGenerator:
   - name: mongodb-root-creds
     envs:
-      - .env.root-creds.prod    # not in Git: you create it
+      - .env.root-creds.prod    # lab passwords, committed for convenience; see the chapter
   - name: mongodb-colordb-creds
     envs:
       - .env.colordb-creds.prod
