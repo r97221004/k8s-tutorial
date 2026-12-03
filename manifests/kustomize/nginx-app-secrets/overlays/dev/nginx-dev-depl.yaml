@@ -1,0 +1,31 @@
+# Only here to show how Kustomize links generated names: it mounts the
+# ConfigMap and reads the Secret, by the names in the generators.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-dev
+  labels:
+    app: nginx-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-dev
+  template:
+    metadata:
+      labels:
+        app: nginx-dev
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          envFrom:
+            - secretRef:
+                name: local-config        # the generator's name, not the final one
+          volumeMounts:
+            - name: db-config
+              mountPath: /db/config
+      volumes:
+        - name: db-config
+          configMap:
+            name: db-init-config          # the generator's name, not the final one

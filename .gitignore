@@ -21,5 +21,6 @@ kubeconfig
 *.key
 *.pem
 
-# Credentials for the GKE project's Secrets — created locally, never committed
+# Credentials for generated Secrets — created locally, never committed
 manifests/gke-project/shared-config/*/.env.*
+manifests/kustomize/nginx-app-secrets/overlays/dev/.env.local
