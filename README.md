@@ -196,7 +196,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Generating Secrets**](docs/kustomize/generating-secrets.md) — generate Secrets, and link them to the objects that use them.
 - [**Introduction to Patching**](docs/kustomize/introduction-to-patching.md) — change parts of objects with patches.
 - [**Working with Strategic Merge Patches**](docs/kustomize/strategic-merge-patches.md) — patch objects with strategic merge patches.
-- [**Working with JSON Patches**](docs/kustomize/json-patches.md) — patch objects with JSON patches. *(coming soon)*
+- [**Working with JSON Patches**](docs/kustomize/json-patches.md) — patch objects with JSON patches.
 
 **Part 17 — Project: Color API on GKE**
 
