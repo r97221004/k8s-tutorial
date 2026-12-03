@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-svc
+  labels:
+    app: mongodb
+spec:
+  clusterIP: None                   # headless: DNS answers with the Pods' own IPs
+  selector:
+    app: mongodb
+  ports:
+    - port: 27017                   # MongoDB's port
+      targetPort: 27017
