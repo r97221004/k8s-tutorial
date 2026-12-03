@@ -189,7 +189,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Introduction to Kustomize**](docs/kustomize/introduction-to-kustomize.md) — what Kustomize is, and the problem it solves.
 - [**Our First Kustomize Project**](docs/kustomize/first-kustomize-project.md) — build and apply a first kustomization.
 - [**Bases and Overlays**](docs/kustomize/bases-and-overlays.md) — one base, and a set of changes per environment.
-- [**Creating the Dev and Prod Overlays**](docs/kustomize/dev-and-prod-overlays.md) — create dev and prod overlays on one base. *(coming soon)*
+- [**Creating the Dev and Prod Overlays**](docs/kustomize/dev-and-prod-overlays.md) — create dev and prod overlays on one base.
 - [**Transformations**](docs/kustomize/transformations.md) — change every object in a kustomization at once. *(coming soon)*
 - [**Working with Transformations**](docs/kustomize/working-with-transformations.md) — use transformations on a real kustomization. *(coming soon)*
 - [**Generating ConfigMaps**](docs/kustomize/generating-configmaps.md) — generate ConfigMaps from files and literals. *(coming soon)*
