@@ -8,7 +8,7 @@ The app comes next, and as in [Part 12](../project/database-credentials.md), it 
 
 ## Before you start
 
-You need `kubectl` pointed at `demo-cluster`, from [Connecting kubectl and GKE](connecting-kubectl.md), and `openssl`, for random passwords. macOS and Ubuntu have it already.
+You need `kubectl` pointed at `demo-cluster`, from [Connecting kubectl and GKE](connecting-kubectl.md). And, only if you'll generate your own passwords in section 4, `openssl`, which macOS and Ubuntu have already.
 
 ```bash
 kubectl config current-context
@@ -118,10 +118,15 @@ The usernames stay as in Part 12, `root_user` and `colordb_user`. The passwords 
 
 > **A shortcut, for this lab only.** The four files are in the repository, each with its own random password, so the project runs as it is, as [Part 12](../project/database-credentials.md#2-create-them) did with its Secret YAMLs. That makes these passwords public: anyone who reads the repository has them. Fine for a lab database that only lives for this project, and is deleted at the end. Never for a real one. Outside a lab, keep `.env` files with credentials out of Git, with a `.gitignore` entry, as [Generating Secrets](../kustomize/generating-secrets.md#1-credentials-in-an-env-file) does, and generate them where they're used.
 
-To use passwords of your own instead, delete the four files, and generate new ones, before anything reads them:
+To use passwords of your own instead, delete the four files first. **Only before MongoDB has ever started** with them, for the reason below:
 
 ```bash
 rm manifests/gke-project/shared-config/*/.env.*
+```
+
+Then generate new ones:
+
+```bash
 (
   cd manifests/gke-project/shared-config
   for env in dev prod; do
@@ -205,7 +210,7 @@ Don't delete the Secrets or the files: the rest of the project uses them. [Proje
 
 - **Give each environment its own namespace, and its own passwords.** A password from dev should never open prod.
 - **Generate passwords**, rather than choosing them, and only from characters that are safe where they're used.
-- **Keep secret values in files Git ignores**, and only the instructions for using them, like `kustomization.yaml`, in Git.
+- **Keep secret values in files Git ignores**, and only the instructions for using them, like `kustomization.yaml`, in Git. This lab's are the exception, as section 4 explains.
 - **Disable the name hash only when you must**, for names that objects outside the build refer to. Without it, a changed Secret doesn't roll out its Pods by itself.
 - **Consider a secrets manager**, like Secret Manager, for anything real.
 
