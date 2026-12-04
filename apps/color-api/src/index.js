@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const { getColor } = require('./utils');
+const { metricsMiddleware } = require('./metrics');
 const { rootRouter } = require('./routes/root');
 const { apiRouter } = require('./routes/api');
 const { healthRouter, failLiveness, failReadiness } = require('./routes/health');
@@ -14,6 +15,8 @@ console.log(
   `Delay startup: ${delayStartup}, fail liveness: ${failLiveness}, fail readiness: ${failReadiness}`
 );
 
+// First, so it measures every request, whichever router answers it.
+app.use(metricsMiddleware);
 app.use(express.json()); // parse JSON request bodies into req.body
 
 app.use('/', rootRouter);

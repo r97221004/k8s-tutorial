@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "express": "^4.21.2",
-    "mongoose": "^9.12.1"
+    "express-prom-bundle": "^8.0.0",
+    "mongoose": "^9.12.1",
+    "prom-client": "^15.1.3"
   }
 }
