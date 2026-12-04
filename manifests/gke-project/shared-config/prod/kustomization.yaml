@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: prod    # every object generated here goes in prod
+
+labels:
+  - pairs:
+      app: mongodb    # on every object here, as in Part 12
+
+generatorOptions:
+  disableNameSuffixHash: true    # keep the names stable: other folders refer to them
+
+secretGenerator:
+  - name: mongodb-root-creds
+    envs:
+      - .env.root-creds.prod    # lab passwords, committed for convenience; see the chapter
+  - name: mongodb-colordb-creds
+    envs:
+      - .env.colordb-creds.prod

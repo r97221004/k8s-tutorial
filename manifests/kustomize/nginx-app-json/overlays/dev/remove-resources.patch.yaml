@@ -1,0 +1,7 @@
+# A JSON patch: a list of operations, each at an explicit path.
+# No resources in dev, for the first container of each targeted object.
+- op: test                    # stop if container 0 isn't the one we mean
+  path: /spec/template/spec/containers/0/name
+  value: nginx
+- op: remove
+  path: /spec/template/spec/containers/0/resources

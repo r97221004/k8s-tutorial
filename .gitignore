@@ -20,3 +20,6 @@ kubeconfig
 *.crt
 *.key
 *.pem
+
+# Credentials for generated Secrets — created locally, never committed
+manifests/kustomize/nginx-app-secrets/overlays/dev/.env.local

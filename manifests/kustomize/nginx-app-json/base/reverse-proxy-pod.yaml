@@ -1,0 +1,18 @@
+# A standalone Pod with resources, to show that a patch's target can
+# leave objects out: the dev overlay's patch targets Deployments only.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reverse-proxy-pod
+  labels:
+    app: reverse-proxy-standalone
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.27
+      ports:
+        - containerPort: 80
+      resources:
+        limits:
+          memory: 128Mi
+          cpu: 250m

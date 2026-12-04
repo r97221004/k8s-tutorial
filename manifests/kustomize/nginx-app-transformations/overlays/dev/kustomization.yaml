@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# No namespace: dev and prod share default here, so the names tell them apart.
+namePrefix: dev-
+nameSuffix: -alpha
+
+labels:
+  - includeSelectors: true    # selectors and Pods too: keeps dev's Pods apart from prod's
+    pairs:
+      env: dev
+  - includeTemplates: true    # on the Pods too, but not on the selectors
+    pairs:
+      project: ecommerce-app
+      tier: backend
+
+commonAnnotations:
+  team: finance
+  maintainer: finance@ourcompany.org
+  repository: https://git.example.com/ecommerce/nginx-app
+
+images:
+  - name: nginx       # every image called nginx, whatever its tag
+    newTag: "1.28"
+
+replicas:
+  - name: nginx       # the base's Deployment, by its name in the base
+    count: 2
+
+resources:
+  - ../../base

@@ -1,0 +1,11 @@
+# Dev runs the newer color-api: everything else comes from the base.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: color-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: color-api                 # matched by name, so only its image changes
+          image: <YOUR_DOCKERHUB_USER>/color-api:2.1.0-dev

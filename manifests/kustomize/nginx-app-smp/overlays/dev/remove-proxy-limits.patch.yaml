@@ -1,0 +1,12 @@
+# No limits on the reverse proxy in dev: null removes the key, and only that key.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reverse-proxy
+spec:
+  template:
+    spec:
+      containers:
+        - name: nginx
+          resources:
+            limits: null
