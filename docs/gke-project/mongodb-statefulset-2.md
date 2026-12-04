@@ -87,6 +87,8 @@ spec:
             storage: 10Gi
 ```
 
+This is the file as this chapter leaves it; [Part 3](mongodb-statefulset-3.md#2-which-zones-the-pod-may-use) adds an `affinity` to it, before deploying.
+
 If you followed Part 12, compare it with [`manifests/project/mongodb-ss.yaml`](../../manifests/project/mongodb-ss.yaml): only `resources` and the claim template differ. The rest, explained in [Creating the StatefulSet](../project/creating-the-statefulset.md), works the same here:
 
 - **`serviceName: mongodb-svc`** matches Part 1's headless Service, so the Pod is `mongodb-ss-0.mongodb-svc`.
