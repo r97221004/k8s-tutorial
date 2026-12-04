@@ -215,7 +215,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Deploying the MongoDB StatefulSet, Part 1**](docs/gke-project/mongodb-statefulset-1.md) — deploy MongoDB on GKE, part 1.
 - [**Deploying the MongoDB StatefulSet, Part 2**](docs/gke-project/mongodb-statefulset-2.md) — deploy MongoDB on GKE, part 2.
 - [**Deploying the MongoDB StatefulSet, Part 3**](docs/gke-project/mongodb-statefulset-3.md) — deploy MongoDB on GKE, part 3.
-- [**Deploying the Color API Application**](docs/gke-project/deploying-color-api.md) — deploy color-api on GKE. *(coming soon)*
+- [**Deploying the Color API Application**](docs/gke-project/deploying-color-api.md) — deploy color-api on GKE.
 - [**Creating a LoadBalancer Service for External Access**](docs/gke-project/loadbalancer-service.md) — expose color-api with a LoadBalancer Service. *(coming soon)*
 - [**Color API v2.1.0-dev: Exposing Prometheus Metrics**](docs/gke-project/color-api-v2-1-metrics.md) — add Prometheus metrics to color-api. *(coming soon)*
 - [**Customizing Database Deployments**](docs/gke-project/customizing-database-deployments.md) — customize the database's deployment per environment. *(coming soon)*
