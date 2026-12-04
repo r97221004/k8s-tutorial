@@ -5,3 +5,11 @@ namespace: prod
 
 resources:
   - ../_base
+
+patches:
+  - path: use-premium-storage.yaml
+    target:                     # a JSON patch says nothing about its object: the target does
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: mongodb-ss

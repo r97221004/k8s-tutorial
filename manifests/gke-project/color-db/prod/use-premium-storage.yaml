@@ -1,0 +1,5 @@
+# Prod's MongoDB gets an SSD Persistent Disk instead of the base's balanced one.
+# A JSON patch: it changes this one field, and leaves the rest of the claim template alone.
+- op: replace
+  path: /spec/volumeClaimTemplates/0/spec/storageClassName
+  value: premium-rwo

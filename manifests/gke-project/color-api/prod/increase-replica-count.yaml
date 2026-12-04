@@ -1,0 +1,7 @@
+# Prod takes the real traffic: more Pods than the base's two.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: color-api
+spec:
+  replicas: 3
