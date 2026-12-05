@@ -6,6 +6,7 @@ kind: Kustomization
 resources:
   - color-api.yaml
   - color-svc.yaml
+  - color-svc-np.yaml
   - network-policies/allow-external.yaml
 
 labels:

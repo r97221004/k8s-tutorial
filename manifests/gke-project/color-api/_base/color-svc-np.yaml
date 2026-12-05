@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: color-svc-np
+  labels:
+    app: color-api
+spec:
+  type: NodePort            # the backend for the Ingresses: works with GKE Ingress, with or without NEGs
+  selector:
+    app: color-api
+  ports:
+    - port: 80              # the port the Ingress names
+      targetPort: 8080      # color-api listens on 8080
