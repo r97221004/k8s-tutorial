@@ -33,6 +33,7 @@ By the end you'll be able to:
 - **Keep apps healthy and current** — health probes, resource limits, scaling, and rolling updates with rollback.
 - **Configure many environments from one set of manifests** with Kustomize bases, overlays, and patches.
 - **Run it all on a managed cloud cluster** (GKE) — LoadBalancer Services, an Ingress with managed TLS, and NetworkPolicies to control who can reach what.
+- **Secure a cluster** — RBAC for users and ServiceAccounts, NetworkPolicies enforced by Calico, and Pod Security Standards.
 
 Every section is hands-on: a manifest you `kubectl apply`, then watch take effect.
 
@@ -43,7 +44,7 @@ Two machines, plus basic shell and container familiarity:
 - **A control machine** (your laptop) with Ansible and SSH. It runs the playbook that builds the cluster; see the Ansible tutorial's [Install Ansible](https://github.com/r97221004/ansible-tutorial/blob/master/docs/getting-started/install-ansible.md).
 - **A target Linux VM** that becomes the single cluster node. You need SSH access and `sudo` on it. The companion Ansible tutorial uses **Ubuntu 22.04** (an Azure VM works well). A single-node lab is comfortable with **2 vCPU, 4 GB RAM, and 20 GB disk**. Start from a clean host if you can; old container runtimes, stale kubeconfigs, or half-removed clusters make first-time Kubernetes debugging unnecessarily noisy.
 
-**You'll need a cluster to follow along.** Provision the single-node cluster with the companion **[Ansible tutorial → kubeadm Role](https://github.com/r97221004/ansible-tutorial/blob/master/docs/roles/kubeadm.md)**. You don't install `kubectl` or anything else Kubernetes-related on your laptop: the role installs it all on the VM, and you work from there over SSH. The exception is Part 14, which runs on Google Kubernetes Engine instead, with `kubectl` and `gcloud` on your laptop. Then work through [Before You Start](docs/cluster-setup/before-you-start.md) before Part 3 to make sure the cluster is ready for the examples.
+**You'll need a cluster to follow along.** Provision the single-node cluster with the companion **[Ansible tutorial → kubeadm Role](https://github.com/r97221004/ansible-tutorial/blob/master/docs/roles/kubeadm.md)**. You don't install `kubectl` or anything else Kubernetes-related on your laptop: the role installs it all on the VM, and you work from there over SSH. The exception is Part 14, which runs on Google Kubernetes Engine instead, with `kubectl` and `gcloud` on your laptop. Part 15 is back on `node-1`. Then work through [Before You Start](docs/cluster-setup/before-you-start.md) before Part 3 to make sure the cluster is ready for the examples.
 
 ## Table of Contents
 
@@ -210,3 +211,28 @@ Two machines, plus basic shell and container familiarity:
 - [**Creating Managed TLS Certificates**](docs/gke-project/managed-tls-certificates.md) — serve the site over HTTPS with Google-managed certificates.
 - [**Testing Ingress Traffic from the Web**](docs/gke-project/testing-ingress-traffic.md) — test traffic from the web to the color-api Pods.
 - [**Project Cleanup**](docs/gke-project/project-cleanup.md) — delete everything the project created, so it stops costing money.
+
+**Part 15 — Security**
+
+- [**Introduction to Security in Kubernetes**](docs/security/introduction-to-security.md) — the layers of Kubernetes security: who can call the API, which Pods can talk, and what Pods may do. *(coming soon)*
+- [**Role-Based Access Control (RBAC)**](docs/security/rbac.md) — Roles, ClusterRoles, and the bindings that grant them. *(coming soon)*
+- [**Exploring the Cluster's Built-in Roles and ClusterRoles**](docs/security/built-in-roles.md) — the Roles and ClusterRoles a kubeadm cluster comes with. *(coming soon)*
+- [**The Kubernetes API**](docs/security/kubernetes-api.md) — how the API is organized: groups, versions, and resources. *(coming soon)*
+- [**Exploring API Resources**](docs/security/exploring-api-resources.md) — list the API's resources, and call the API directly. *(coming soon)*
+- [**Creating Two Users: Alice and Bob**](docs/security/creating-users.md) — create two users with client certificates signed by the cluster. *(coming soon)*
+- [**Configuring Access Credentials for Alice and Bob**](docs/security/user-credentials.md) — add Alice's and Bob's credentials to a kubeconfig. *(coming soon)*
+- [**Setting Up Permissions to Read Pods**](docs/security/permissions-to-read-pods.md) — grant read access to Pods with a Role and a RoleBinding. *(coming soon)*
+- [**Using ClusterRoles for Cluster-Wide Permissions**](docs/security/clusterroles.md) — grant permissions across namespaces with ClusterRoles. *(coming soon)*
+- [**Exploring Subresources and Permissions**](docs/security/subresources.md) — permissions for subresources like logs and exec. *(coming soon)*
+- [**Service Accounts and the Default Ones**](docs/security/service-accounts.md) — what ServiceAccounts are, and the default one in every namespace. *(coming soon)*
+- [**Creating Our Own Service Accounts**](docs/security/own-service-accounts.md) — create a ServiceAccount with its own permissions, and clean up the RBAC labs. *(coming soon)*
+- [**Introduction to Network Policies**](docs/security/introduction-to-network-policies.md) — what NetworkPolicies control, and how they select Pods. *(coming soon)*
+- [**Installing Calico for Network Policies**](docs/security/installing-calico.md) — add Calico to node-1 to enforce NetworkPolicies, with flannel still handling the network. *(coming soon)*
+- [**Denying All Ingress Traffic**](docs/security/deny-all-ingress.md) — block all incoming traffic to a namespace's Pods. *(coming soon)*
+- [**Allowing Traffic Between Specific Pods**](docs/security/allow-traffic-between-pods.md) — let only chosen Pods reach each other. *(coming soon)*
+- [**Exploring Pod Selectors**](docs/security/pod-selectors.md) — how a NetworkPolicy's pod selectors match Pods. *(coming soon)*
+- [**Combining Pod Selectors**](docs/security/combining-pod-selectors.md) — combine pod and namespace selectors in one rule. *(coming soon)*
+- [**Handling Egress Traffic**](docs/security/egress-traffic.md) — control the traffic Pods send out. *(coming soon)*
+- [**Network Policies and Namespaces**](docs/security/network-policies-and-namespaces.md) — allow traffic across namespaces. *(coming soon)*
+- [**Introduction to Pod Security Standards**](docs/security/pod-security-standards.md) — the three Pod Security Standards, and what each forbids. *(coming soon)*
+- [**Working with Pod Security Standards**](docs/security/working-with-pss.md) — enforce a Pod Security Standard on a namespace, and find your way around its documentation. *(coming soon)*

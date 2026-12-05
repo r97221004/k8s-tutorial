@@ -285,4 +285,4 @@ After this chapter: nothing billed by the hour. What remains is the domain, alre
 
 ---
 
-[← Testing Ingress Traffic from the Web](testing-ingress-traffic.md) · [↑ Contents](../../README.md)
+[← Testing Ingress Traffic from the Web](testing-ingress-traffic.md) · [↑ Contents](../../README.md) · [Introduction to Security in Kubernetes →](../security/introduction-to-security.md)
