@@ -5,6 +5,13 @@ namespace: dev
 
 resources:
   - ../_base
+  - managed-cert.yaml
+  - ingress.yaml
+
+labels:
+  - pairs:                    # the base's labels, for this folder's own objects: the Ingress and its certificate
+      app: color-api
+      project: proj-gke
 
 patches:
   - path: use-dev-image.yaml

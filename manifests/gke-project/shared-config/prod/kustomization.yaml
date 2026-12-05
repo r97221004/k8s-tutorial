@@ -1,14 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: prod    # every object generated here goes in prod
+namespace: prod    # every object generated or included here goes in prod
 
-labels:
-  - pairs:
-      app: mongodb    # on every object here, as in Part 12
+resources:
+  - ../_network-policies    # policies for the whole namespace, the same in dev and prod
 
 generatorOptions:
   disableNameSuffixHash: true    # keep the names stable: other folders refer to them
+  labels:
+    app: mongodb    # on both Secrets, as in Part 12
 
 secretGenerator:
   - name: mongodb-root-creds

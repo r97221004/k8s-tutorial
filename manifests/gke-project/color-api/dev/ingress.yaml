@@ -1,0 +1,21 @@
+# Dev's Ingress: GKE creates an external Application Load Balancer for it, on dev's static IP.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-ingress
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: color-api-dev-ip   # the address reserved for dev
+    kubernetes.io/ingress.class: "gce"                               # GKE's external load balancer; deprecated, but GKE still reads it
+    networking.gke.io/managed-certificates: dev-mc                  # the ManagedCertificate(s) to serve, comma-separated
+spec:
+  rules:
+    - host: dev.<YOUR_DOMAIN>
+      http:
+        paths:
+          - path: /*                          # every path
+            pathType: ImplementationSpecific   # /* means "everything" in GKE's own matching
+            backend:
+              service:
+                name: color-svc-np
+                port:
+                  number: 80

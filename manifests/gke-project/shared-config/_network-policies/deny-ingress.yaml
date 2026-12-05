@@ -1,0 +1,9 @@
+# Every Pod in the namespace: no incoming traffic, unless another policy allows it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-ingress
+spec:
+  podSelector: {}         # empty: selects every Pod in the namespace
+  policyTypes:
+    - Ingress             # and no ingress rules below: nothing is allowed in

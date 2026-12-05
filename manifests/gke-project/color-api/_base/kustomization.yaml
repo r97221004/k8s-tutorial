@@ -5,7 +5,8 @@ kind: Kustomization
 
 resources:
   - color-api.yaml
-  - color-svc.yaml
+  - color-svc-np.yaml
+  - network-policies/allow-external.yaml
 
 labels:
   - includeTemplates: true    # on every object and its Pods, but not in selectors

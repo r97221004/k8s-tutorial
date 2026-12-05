@@ -1,0 +1,16 @@
+# color-api's Pods accept connections from anywhere, on color-api's port: the load balancer's
+# traffic from the internet included. Who may reach the load balancer is the Service's job.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-external
+spec:
+  podSelector:              # the Pods this policy is about: color-api's
+    matchLabels:
+      app: color-api
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:                # no `from`: any source, inside the cluster or out
+        - protocol: TCP
+          port: 8080
