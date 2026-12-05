@@ -222,7 +222,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Deploying the Prod Overlay and Customizing the Dev Color API Image**](docs/gke-project/prod-overlay-dev-image.md) — deploy the production overlay, and customize the development image.
 - [**Denying All Ingress and Allowing Traffic Between Color API and MongoDB**](docs/gke-project/network-policies.md) — lock down traffic between Pods with NetworkPolicies.
 - [**Allowing External Traffic into Color API Pods**](docs/gke-project/allowing-external-traffic.md) — let outside traffic reach color-api again.
-- [**Registering Our Website Domain**](docs/gke-project/registering-domain.md) — register a domain for the project. *(coming soon)*
+- [**Registering Our Website Domain**](docs/gke-project/registering-domain.md) — register a domain for the project.
 - [**Allocating Static IPs for Ingress**](docs/gke-project/static-ips.md) — reserve static IP addresses for Ingress. *(coming soon)*
 - [**Creating Ingress Objects**](docs/gke-project/ingress-objects.md) — route web traffic to color-api with Ingress. *(coming soon)*
 - [**Creating Managed TLS Certificates**](docs/gke-project/managed-tls-certificates.md) — serve the site over HTTPS with Google-managed certificates. *(coming soon)*
