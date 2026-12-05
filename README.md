@@ -226,5 +226,5 @@ Two machines, plus basic shell and container familiarity:
 - [**Allocating Static IPs for Ingress**](docs/gke-project/static-ips.md) — reserve static IP addresses for Ingress.
 - [**Creating Ingress Objects**](docs/gke-project/ingress-objects.md) — route web traffic to color-api with Ingress.
 - [**Creating Managed TLS Certificates**](docs/gke-project/managed-tls-certificates.md) — serve the site over HTTPS with Google-managed certificates.
-- [**Testing Ingress Traffic from the Web**](docs/gke-project/testing-ingress-traffic.md) — test traffic from the web to the color-api Pods. *(coming soon)*
+- [**Testing Ingress Traffic from the Web**](docs/gke-project/testing-ingress-traffic.md) — test traffic from the web to the color-api Pods.
 - [**Project Cleanup**](docs/gke-project/project-cleanup.md) — delete everything the project created, so it stops costing money. *(coming soon)*
