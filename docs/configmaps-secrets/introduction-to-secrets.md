@@ -86,7 +86,7 @@ So who can see a Secret's values?
 - **Anyone with access to etcd**, or its backups. By default, the API server stores Secrets there unencrypted, like every other object. **Encryption at rest** changes that: given an encryption configuration, the API server encrypts Secrets before writing them to etcd. On a kubeadm cluster, that's a file on the control-plane node and a flag on the API server's static Pod, `--encryption-provider-config`. It isn't set up by default.
 - **Anyone who can read the manifest.** A Secret's YAML in Git is the password in Git, with base64 for decoration. Keep Secret manifests out of the repository, or use a tool built to store them encrypted.
 
-The main protection is **RBAC**: give read access to Secrets only to the people and apps that need it, and only in their namespace. [Security Basics](../running-and-operating/security-basics.md#secrets-depend-on-access-control) checks who can.
+The main protection is **RBAC**: give read access to Secrets only to the people and apps that need it, and only in their namespace.
 
 ## 3. What Kubernetes does differently
 
@@ -137,7 +137,7 @@ One more reason to prefer files for Secrets: an environment variable is easy to 
 | Type | Holds | Used by |
 |---|---|---|
 | `Opaque` | Any keys | Your apps: passwords, API keys |
-| `kubernetes.io/tls` | `tls.crt` and `tls.key` | [Ingress](../networking/ingress.md), to serve HTTPS |
+| `kubernetes.io/tls` | `tls.crt` and `tls.key` | [Ingress](../gke-project/ingress-objects.md), to serve HTTPS |
 | `kubernetes.io/dockerconfigjson` | `.dockerconfigjson`, registry logins | Pods' `imagePullSecrets`, to pull from a private registry |
 | `kubernetes.io/basic-auth` | `username` and `password` | Apps that want those two, by those names |
 | `kubernetes.io/ssh-auth` | `ssh-privatekey` | Apps that use SSH, like a Git sync |

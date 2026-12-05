@@ -68,7 +68,7 @@ kubeadm taints the control-plane node with `node-role.kubernetes.io/control-plan
 kubectl taint nodes --all node-role.kubernetes.io/control-plane-
 ```
 
-The trailing `-` means "remove". The taint comes back whenever the cluster is rebuilt, so run this again after any fresh `install_kubeadm.yml` run on a reset VM. [Scheduling, Taints & Tolerations](../core-objects/scheduling.md) explains the mechanism.
+The trailing `-` means "remove". The taint comes back whenever the cluster is rebuilt, so run this again after any fresh `install_kubeadm.yml` run on a reset VM. Kubernetes' [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) page explains the mechanism.
 
 ### 4. Verify
 
@@ -95,7 +95,6 @@ kubeadm installs only the core components. A few things later chapters rely on a
 
 - **No default StorageClass.** PVCs stay `Pending` until you install one. local-path-provisioner is installed in [Dynamic Provisioning](../volumes/dynamic-provisioning.md).
 - **No LoadBalancer provider.** `type: LoadBalancer` Services sit at `<pending>`. Use NodePort or MetalLB; see [Service](../services/what-are-services.md).
-- **No Ingress controller.** ingress-nginx is installed in [Ingress](../networking/ingress.md).
 
 Don't install these now. Each chapter adds what it needs, when it needs it.
 

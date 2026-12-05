@@ -29,7 +29,7 @@ kubectl wait --for=condition=Ready pod/color-api --timeout=60s
 | `kubectl create configmap color-config --from-literal=COLOR=blue` | a [ConfigMap](../configmaps-secrets/introduction-to-configmaps.md) |
 | `kubectl create secret generic db --from-literal=password=s3cret` | a [Secret](../configmaps-secrets/introduction-to-secrets.md) |
 | `kubectl create namespace dev` | a [Namespace](../labels-namespaces/managing-namespaces.md) |
-| `kubectl create job hello --image=busybox:1.36 -- echo hi` | a [Job](../core-objects/job-cronjob.md) |
+| `kubectl create job hello --image=busybox:1.36 -- echo hi` | a [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) |
 
 Most of these kinds come later in the guide. For now, just know the commands exist. `kubectl create --help` lists every kind it knows. Each one takes only the handful of flags its subcommand offers, which is enough for a quick start and too little for most real configurations.
 

@@ -20,7 +20,7 @@ color-api-dev-ip   203.0.113.200   EXTERNAL                                    R
 color-api-prod-ip  203.0.113.201   EXTERNAL                                    RESERVED
 ```
 
-And both environments' color-api running. [Ingress](../networking/ingress.md) introduced Ingresses on `node-1`, with ingress-nginx; this chapter assumes it. Commands run from the repository's root.
+And both environments' color-api running. Commands run from the repository's root.
 
 ### The addresses you already have
 
@@ -35,7 +35,7 @@ Their `EXTERNAL-IP`s match two of the page's entries. Those come and go with the
 
 ## 1. GKE's Ingress controller
 
-An Ingress is only rules; a **controller** makes them work, as [Ingress](../networking/ingress.md#ingress-needs-a-controller) explained. On `node-1`, that was ingress-nginx, which you installed, running as Pods in the cluster, and receiving the traffic itself.
+An **Ingress** routes HTTP traffic from outside the cluster to Services, by hostname and path, so one entry point can serve many apps. But an Ingress is only rules; a **controller** makes them work. On a cluster you run yourself, you install one, like [ingress-nginx](https://kubernetes.github.io/ingress-nginx/), which runs as Pods in the cluster and receives the traffic itself.
 
 GKE comes with its own, the **GKE Ingress controller**, already running, outside your nodes. It doesn't receive traffic. It reads each Ingress and creates Google Cloud resources from it: an external **Application Load Balancer**, with a forwarding rule on the Ingress's address, a URL map from its rules, a backend for each Service, and health checks. The load balancer runs at Google's edge, global, and sends requests straight to the cluster.
 
@@ -123,7 +123,7 @@ That second one is deprecated in Kubernetes, in favor of `ingressClassName`, and
 ### The rule
 
 - **`host: dev.<YOUR_DOMAIN>`**: requests for this name. Put your domain in place of `<YOUR_DOMAIN>`, as with your Docker Hub username, before the next chapter applies it.
-- **`path: /*`** with **`pathType: ImplementationSpecific`**: every path. On `node-1`, [Ingress](../networking/ingress.md#pathtype-reference) used `path: /` with `Prefix` for that. GKE's controller has its own path syntax, where `/*` means "anything", and its examples write it this way, with `ImplementationSpecific`, the type that hands the path to the controller to interpret.
+- **`path: /*`** with **`pathType: ImplementationSpecific`**: every path. With most controllers, that's `path: /` with `pathType: Prefix`. GKE's controller has its own path syntax, where `/*` means "anything", and its examples write it this way, with `ImplementationSpecific`, the type that hands the path to the controller to interpret.
 - **`backend`**: `color-svc-np`, on its port `80`, by number. The Service's port, not the container's: the Service maps it to `8080`.
 
 The load balancer checks the Pods' health on its own, apart from Kubernetes' probes. When the Ingress is created while its Pods already exist, GKE builds that health check from their readiness probe, `GET /ready` on `8080` here, as [GKE's Ingress overview](https://cloud.google.com/kubernetes-engine/docs/concepts/ingress) notes among its limitations. Until the load balancer has seen the Pods pass it, it doesn't send them requests; the next chapter sees that at work.

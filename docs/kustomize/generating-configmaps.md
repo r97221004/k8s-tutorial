@@ -10,7 +10,7 @@
 
 Nothing touches the cluster: everything here is built with `kubectl kustomize`. This chapter has its own copy of the app, [`manifests/kustomize/nginx-app-generators/`](../../manifests/kustomize/nginx-app-generators/), the last chapter's with a generator added to the dev overlay. `git pull` if your copy doesn't have it yet. Commands run from the repository's root.
 
-nginx doesn't read any of these ConfigMaps. They're examples of the three sources, on an overlay you already know; [Part 17](../gke-project/project-overview.md) generates ones an app really uses.
+nginx doesn't read any of these ConfigMaps. They're examples of the three sources, on an overlay you already know; [Part 14](../gke-project/project-overview.md) generates ones an app really uses.
 
 ## 1. The generator
 

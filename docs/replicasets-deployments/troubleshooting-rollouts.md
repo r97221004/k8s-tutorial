@@ -75,7 +75,7 @@ That's the signature of a stuck rollout: the new ReplicaSet has Pods that never 
 
 > **With more replicas, a stuck rollout does cost capacity.** `maxUnavailable: 25%` rounds down to `0` only below 4 replicas. With 8, it's 2: the Deployment retires two old Pods straight away, their replacements never get ready, and you're stuck with 6 available Pods out of 8 until you act. If you can't afford that, set `maxUnavailable: 0` ([Understanding Rollouts](understanding-rollouts.md#5-control-the-pace)).
 
-This example stalls even without a readiness probe, because a container that can't be pulled never starts, so it's never ready. A version that starts but misbehaves is different. Without a [readiness probe](../running-and-operating/health-checks.md), it counts as ready the moment its container starts, and the rollout carries on, replacing your working Pods with broken ones.
+This example stalls even without a readiness probe, because a container that can't be pulled never starts, so it's never ready. A version that starts but misbehaves is different. Without a [readiness probe](../resources-probes/readiness-probes.md), it counts as ready the moment its container starts, and the rollout carries on, replacing your working Pods with broken ones.
 
 ## 3. The Deployment reports it
 
@@ -210,7 +210,7 @@ The image typo is the most common case, but the investigation is always the same
 |---|---|---|
 | `ErrImagePull`, `ImagePullBackOff` | Wrong image name or tag, or a private registry without credentials | `describe pod` → Events |
 | `CrashLoopBackOff` | The app starts, then exits: bad config, a missing env var, a bug | `kubectl logs <pod> --previous` ([CrashLoopBackOff](../pods/pod-lifecycle.md#crashloopbackoff)) |
-| `Running`, but `READY 0/1` | The readiness probe keeps failing | `describe pod` → `Readiness probe failed` events ([Health Checks](../running-and-operating/health-checks.md)) |
+| `Running`, but `READY 0/1` | The readiness probe keeps failing | `describe pod` → `Readiness probe failed` events ([Readiness Probes](../resources-probes/readiness-probes.md)) |
 | `Pending`, never scheduled | No node has room for the requested CPU or memory | `describe pod` → `FailedScheduling` events ([Setting Requests and Limits](../resources-probes/requests-limits.md#3-requests-and-the-scheduler)) |
 | **No** new Pods at all | The ReplicaSet can't create them, for example because of a quota | `describe rs` on the new ReplicaSet → `FailedCreate` events ([Rollouts Under a Quota](../resources-probes/rollouts-and-quotas.md)) |
 

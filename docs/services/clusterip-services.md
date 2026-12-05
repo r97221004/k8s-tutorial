@@ -156,7 +156,7 @@ Watch the second terminal: you'll usually not see a single `no response`. The De
 
 **Problem two solved**: the traffic generator's address, the ClusterIP, didn't change, even though the Pods behind it did.
 
-"Usually", because a request can land on the old Pod in the moment it's shutting down, before its address has left the EndpointSlice. [Graceful Shutdown & Disruptions](../running-and-operating/graceful-shutdown.md) shows how to close that gap.
+"Usually", because a request can land on the old Pod in the moment it's shutting down, before its address has left the EndpointSlice.
 
 ## 4. Use the name, not the IP
 
@@ -265,7 +265,7 @@ Address: 10.109.33.72
 Two limits to remember:
 
 - **The ClusterIP only exists inside the cluster.** On the node itself, `curl http://<ClusterIP>/api` works, because kube-proxy sets up its rules on the node. From your laptop it doesn't: getting in from outside is [NodePort Services](nodeport-services.md)' job.
-- **The name only works in Pods.** The node doesn't use CoreDNS, so `curl http://color-api-clusterip` on the node fails with `Could not resolve host`. See [Service Discovery & DNS](../networking/dns.md) for more on how names resolve.
+- **The name only works in Pods.** The node doesn't use CoreDNS, so `curl http://color-api-clusterip` on the node fails with `Could not resolve host`.
 
 ## 6. Debug a Service with no endpoints
 
@@ -307,7 +307,7 @@ color-api-deployment-579dc9c56-4h7tr   1/1     Running   0          2m    app=co
 |---|---|
 | `Endpoints:` is empty | The Service has nothing to send traffic to |
 | `kubectl get pods -l <the selector>` finds nothing | The selector matches no Pod: compare it with the Pods' labels |
-| Pods match, but endpoints are still empty | The Pods aren't **ready** (see [Health Checks](../running-and-operating/health-checks.md)) |
+| Pods match, but endpoints are still empty | The Pods aren't **ready** (see [Readiness Probes](../resources-probes/readiness-probes.md)) |
 | Endpoints are there, but requests fail | `targetPort` doesn't match the port the app listens on |
 
 Here, `app=color-apii` against `app=color-api`. Fix it by applying the real manifest again, and the traffic generator recovers at once:

@@ -291,7 +291,7 @@ nginx-deployment   3/3     3            3           5s
 
 This rollout also reused an old ReplicaSet. Your file's template, `1.28` with `GREETING`, is exactly the template of revision 3, so the Deployment scaled revision 3's ReplicaSet back up, just as the rollback in step 4 did, and relabeled it as revision **6**. That's why revision 3 is missing from the history in the next step.
 
-> **"Available" depends on readiness.** A new Pod counts as available once it's ready. Without a [readiness probe](../running-and-operating/health-checks.md), "ready" just means the container started, so a broken version can look healthy and the rollout carries on regardless. With one, a version that never gets ready stalls the rollout instead, while the old Pods keep serving. [Troubleshooting Failed Rollouts](troubleshooting-rollouts.md) shows what that looks like.
+> **"Available" depends on readiness.** A new Pod counts as available once it's ready. Without a [readiness probe](../resources-probes/readiness-probes.md), "ready" just means the container started, so a broken version can look healthy and the rollout carries on regardless. With one, a version that never gets ready stalls the rollout instead, while the old Pods keep serving. [Troubleshooting Failed Rollouts](troubleshooting-rollouts.md) shows what that looks like.
 
 ## 6. Pause and resume
 

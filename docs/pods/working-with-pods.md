@@ -122,7 +122,7 @@ Only the first one works. Here's why:
 | Attempt | Result | Why |
 |---|---|---|
 | **By IP, on the node** | ✓ works | The Pod IP comes from the Pod network that flannel builds. The node is part of that network: flannel set up routes on it, so the node (and every other Pod) can reach any Pod IP. |
-| **By name, anywhere** | ✗ can't resolve | A Pod's name is a name in the API, **not a DNS name**. Cluster DNS ([CoreDNS](../networking/dns.md)) creates names for **Services**. It doesn't create one from a Pod's name, so `web` resolves to nothing inside the cluster. On the node, `curl` doesn't even ask CoreDNS: the node uses its own DNS, which knows nothing about the cluster. |
+| **By name, anywhere** | ✗ can't resolve | A Pod's name is a name in the API, **not a DNS name**. Cluster DNS ([CoreDNS](../services/clusterip-services.md#5-how-the-name-works)) creates names for **Services**. It doesn't create one from a Pod's name, so `web` resolves to nothing inside the cluster. On the node, `curl` doesn't even ask CoreDNS: the node uses its own DNS, which knows nothing about the cluster. |
 | **By IP, from your laptop** | ✗ times out | The Pod network is private to the cluster. Your laptop isn't part of it and has no route to `10.244.x.x`. |
 
 Even the one that works has a catch: **the IP isn't stable.** Delete the Pod and create it again, and it comes back with a **different** IP. Anything that hard-coded `10.244.0.5` breaks.
@@ -225,7 +225,7 @@ A bare Pod has no safety net: once it's deleted, nothing recreates it.
 
 ## Best practices
 
-- **Read before you act.** When something's wrong, start with `describe` → Events, then `logs` (add `--previous` for restarts). Resist deleting the Pod before you've read the cause. See [Debugging](../running-and-operating/debugging.md).
+- **Read before you act.** When something's wrong, start with `describe` → Events, then `logs` (add `--previous` for restarts). Resist deleting the Pod before you've read the cause.
 - **Don't hard-code Pod IPs.** They change every time a Pod is recreated. Put a [Service](../services/what-are-services.md) in front instead.
 - **Use `exec` to inspect, not to fix.** Changes made inside a container disappear when it restarts.
 - For fast, visual browsing of all this, use [k9s](../cluster-setup/k9s.md): `l` for logs, `d` for describe, `s` for a shell.

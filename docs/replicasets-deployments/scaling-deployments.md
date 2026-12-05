@@ -75,7 +75,7 @@ Still revision 1. `replicas` sits **outside** the Pod template, and only [templa
 - **`maxSurge` and `maxUnavailable` don't apply.** Those pace the replacement of old Pods with new ones. Scaling up just creates all the new Pods at once.
 - **A rollback doesn't change the count.** `kubectl rollout undo` restores an old template, and `replicas` isn't part of one. If you scale to 6 and then roll back, you still have 6.
 
-One thing scaling does share with a rollout is **readiness**. A new Pod counts as available, and gets traffic, only once it's [ready](../running-and-operating/health-checks.md). So the capacity you add arrives after the image is pulled and the app has started, not the moment you change the number. If you know load is coming, scale before it arrives.
+One thing scaling does share with a rollout is **readiness**. A new Pod counts as available, and gets traffic, only once it's [ready](../resources-probes/readiness-probes.md). So the capacity you add arrives after the image is pulled and the app has started, not the moment you change the number. If you know load is coming, scale before it arrives.
 
 ## 3. `kubectl scale`, and why the file still wins
 
@@ -150,7 +150,7 @@ kubectl rollout status deployment/nginx-deployment
 
 ## 5. Hand the count to an autoscaler
 
-A [HorizontalPodAutoscaler](../running-and-operating/scaling.md#autoscaling-hpa) changes `replicas` for you, based on load. That clashes with a file that also sets `replicas`: every `apply` would reset the count to `3`, and the HPA would change it again. Once an autoscaler owns the count, the file should stop setting it.
+A [HorizontalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) changes `replicas` for you, based on load. That clashes with a file that also sets `replicas`: every `apply` would reset the count to `3`, and the HPA would change it again. Once an autoscaler owns the count, the file should stop setting it.
 
 The obvious move is to delete the line. Check what that would do first:
 

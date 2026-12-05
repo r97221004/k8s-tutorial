@@ -264,7 +264,7 @@ The same rule as with `kubectl label` applies, too: the next `apply` puts back a
 
 So far, annotations have been notes for people. They're also how many tools take settings that the Kubernetes API has no field for. The tool watches for objects, and reads the annotation keys it knows.
 
-The most common example is the [ingress-nginx](https://kubernetes.github.io/ingress-nginx/) controller, which you'll meet in [Ingress](../networking/ingress.md). An Ingress object has fields for hosts and paths, but nothing for "allow uploads up to 10 MB". ingress-nginx reads that from an annotation:
+The most common example is the [ingress-nginx](https://kubernetes.github.io/ingress-nginx/) controller, a popular choice for an [Ingress](../gke-project/ingress-objects.md), which routes HTTP from outside the cluster to Services. An Ingress object has fields for hosts and paths, but nothing for "allow uploads up to 10 MB". ingress-nginx reads that from an annotation:
 
 ```yaml
 apiVersion: networking.k8s.io/v1

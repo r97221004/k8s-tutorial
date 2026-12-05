@@ -12,7 +12,7 @@ The data plane is everything that runs on each **worker node**. The control plan
 | **`containerd`** | Pulls images and runs containers | Running containers survive, but no new ones can start. |
 | **`kube-proxy`** | Programs the rules that route [Service](../services/what-are-services.md) traffic to Pods | Existing rules keep working, but Service changes aren't applied. |
 | CNI (**flannel**) *(add-on)* | Gives every Pod an IP and routes Pod-to-Pod traffic | Pod networking can't be set up or updated — new Pods may get stuck in `ContainerCreating`. |
-| **CoreDNS** *(add-on)* | In-cluster DNS, so Pods find Services by [name](../networking/dns.md) | Lookups by name fail; connections by IP still work. |
+| **CoreDNS** *(add-on)* | In-cluster DNS, so Pods find Services by [name](../services/clusterip-services.md#5-how-the-name-works) | Lookups by name fail; connections by IP still work. |
 
 Same lesson as the [control plane](control-plane.md): **when a component stops, what's already running mostly keeps running.** What breaks is the ability to start, fix, or change things.
 

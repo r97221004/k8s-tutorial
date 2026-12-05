@@ -187,4 +187,4 @@ Keep the `local-path` provisioner, and keep it as the default class, as [Dynamic
 
 ---
 
-[← Deploying the New Color API Version](deploying-color-api-v2.md) · [↑ Contents](../../README.md) · [Scheduling, Taints & Tolerations →](../core-objects/scheduling.md)
+[← Deploying the New Color API Version](deploying-color-api-v2.md) · [↑ Contents](../../README.md) · [Introduction to Kustomize →](../kustomize/introduction-to-kustomize.md)

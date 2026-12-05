@@ -117,14 +117,13 @@ Most of it, you've met:
 | StatefulSet | [Part 12](../project/creating-the-statefulset.md) | Run MongoDB |
 | StorageClass and PVC | [Dynamic Provisioning](../volumes/dynamic-provisioning.md) | Give MongoDB a Persistent Disk, standard or premium |
 | ConfigMap and Secret | [Part 11](../configmaps-secrets/introduction-to-configmaps.md) | Settings and credentials |
-| NetworkPolicy | [Security Basics](../running-and-operating/security-basics.md#networkpolicy-namespaces-are-not-firewalls) | Allow only the traffic that's needed |
-| Ingress | [Ingress](../networking/ingress.md) | Route web traffic to each environment |
+| Kustomize | [Part 13](../kustomize/introduction-to-kustomize.md) | One set of base manifests, with a small set of changes per environment |
 
 Three things are new:
 
+- **NetworkPolicies and Ingresses**: rules for which Pods may reach which, and for routing web traffic to each environment by hostname.
 - **GKE and Google Cloud themselves**: an account, the console, the `gcloud` command-line tool, and a cluster you create rather than install.
 - **Google Cloud's integrations**: load balancers for `LoadBalancer` Services and Ingresses, static IP addresses, and **Google-managed TLS certificates**, which Google issues and renews for you.
-- **Kustomize**, built into `kubectl`, for one set of base manifests with a small set of changes per environment.
 
 ## 4. What's different from `node-1`
 
