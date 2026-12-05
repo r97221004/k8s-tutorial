@@ -152,7 +152,8 @@ Two machines, plus basic shell and container familiarity:
 - [**Passing Secrets as Environment Variables**](docs/configmaps-secrets/secrets-as-env-vars.md) — hand a Secret's values to a container as environment variables, and what that exposes.
 - [**Mounting Secrets as Volumes**](docs/configmaps-secrets/secrets-as-volumes.md) — mount a Secret as files, with tight permissions, kept in memory on the node.
 
-**Part 12 — Project: Color API with MongoDB**
+<details>
+<summary><strong>Part 12 — Project: Color API with MongoDB</strong></summary>
 
 - [**Project Overview**](docs/project/project-overview.md) — what the project builds, and how the pieces fit together.
 - [**Creating Database Credentials**](docs/project/database-credentials.md) — create the credentials the database and the app will use.
@@ -166,6 +167,8 @@ Two machines, plus basic shell and container familiarity:
 - [**Color API v2.0: Routes for Business Logic**](docs/project/color-api-v2-routes.md) — add the routes that use the database.
 - [**Deploying the New Color API Version**](docs/project/deploying-color-api-v2.md) — deploy color-api v2.0 against the database.
 - [**Project Wrap-Up and Clean-Up**](docs/project/wrap-up-and-clean-up.md) — look back at the project, and remove everything it created.
+
+</details>
 
 **Part 13 — Kustomize**
 
@@ -181,7 +184,8 @@ Two machines, plus basic shell and container familiarity:
 - [**Working with Strategic Merge Patches**](docs/kustomize/strategic-merge-patches.md) — patch objects with strategic merge patches.
 - [**Working with JSON Patches**](docs/kustomize/json-patches.md) — patch objects with JSON patches.
 
-**Part 14 — Project: Color API on GKE**
+<details>
+<summary><strong>Part 14 — Project: Color API on GKE</strong></summary>
 
 - [**GKE Project Overview**](docs/gke-project/project-overview.md) — what the project builds on Google Cloud, and how it differs from the earlier labs.
 - [**Creating a Google Cloud Platform (GCP) Account**](docs/gke-project/gcp-account.md) — set up the Google Cloud account the project runs in.
@@ -211,6 +215,8 @@ Two machines, plus basic shell and container familiarity:
 - [**Creating Managed TLS Certificates**](docs/gke-project/managed-tls-certificates.md) — serve the site over HTTPS with Google-managed certificates.
 - [**Testing Ingress Traffic from the Web**](docs/gke-project/testing-ingress-traffic.md) — test traffic from the web to the color-api Pods.
 - [**Project Cleanup**](docs/gke-project/project-cleanup.md) — delete everything the project created, so it stops costing money.
+
+</details>
 
 **Part 15 — Security**
 
