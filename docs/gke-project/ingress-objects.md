@@ -168,6 +168,8 @@ spec:
                   number: 80
 ```
 
+These are the files as this chapter leaves them; [the next chapter](managed-tls-certificates.md) attaches a certificate to each, and drops the *not listed* comment.
+
 Two rules, one per name the last chapter pointed at prod's address: the bare domain, and `www`. Both send everything to the same Service. A rule matches one host, so two names take two rules; the routing behind them is the same.
 
 Both files sit in their overlay folders, but neither kustomization lists them yet: they need a certificate to be complete, which is [the next chapter](managed-tls-certificates.md). Build dev, and they're not in it:
