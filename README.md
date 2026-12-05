@@ -224,7 +224,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Allowing External Traffic into Color API Pods**](docs/gke-project/allowing-external-traffic.md) — let outside traffic reach color-api again.
 - [**Registering Our Website Domain**](docs/gke-project/registering-domain.md) — register a domain for the project.
 - [**Allocating Static IPs for Ingress**](docs/gke-project/static-ips.md) — reserve static IP addresses for Ingress.
-- [**Creating Ingress Objects**](docs/gke-project/ingress-objects.md) — route web traffic to color-api with Ingress. *(coming soon)*
+- [**Creating Ingress Objects**](docs/gke-project/ingress-objects.md) — route web traffic to color-api with Ingress.
 - [**Creating Managed TLS Certificates**](docs/gke-project/managed-tls-certificates.md) — serve the site over HTTPS with Google-managed certificates. *(coming soon)*
 - [**Testing Ingress Traffic from the Web**](docs/gke-project/testing-ingress-traffic.md) — test traffic from the web to the color-api Pods. *(coming soon)*
 - [**Project Cleanup**](docs/gke-project/project-cleanup.md) — delete everything the project created, so it stops costing money. *(coming soon)*
