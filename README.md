@@ -220,7 +220,7 @@ Two machines, plus basic shell and container familiarity:
 
 **Part 15 — Security**
 
-- [**Introduction to Security in Kubernetes**](docs/security/introduction-to-security.md) — the layers of Kubernetes security: who can call the API, which Pods can talk, and what Pods may do. *(coming soon)*
+- [**Introduction to Security in Kubernetes**](docs/security/introduction-to-security.md) — the layers of Kubernetes security: who can call the API, which Pods can talk, and what Pods may do.
 - [**Role-Based Access Control (RBAC)**](docs/security/rbac.md) — Roles, ClusterRoles, and the bindings that grant them. *(coming soon)*
 - [**Exploring the Cluster's Built-in Roles and ClusterRoles**](docs/security/built-in-roles.md) — the Roles and ClusterRoles a kubeadm cluster comes with. *(coming soon)*
 - [**The Kubernetes API**](docs/security/kubernetes-api.md) — how the API is organized: groups, versions, and resources. *(coming soon)*
