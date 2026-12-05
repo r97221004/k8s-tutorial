@@ -1,0 +1,9 @@
+# Prod's certificate: one certificate for both names prod answers on.
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: prod-mc
+spec:
+  domains:
+    - <YOUR_DOMAIN>
+    - www.<YOUR_DOMAIN>

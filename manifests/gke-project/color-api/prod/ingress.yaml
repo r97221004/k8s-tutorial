@@ -1,5 +1,4 @@
 # Prod's Ingress: GKE creates an external Application Load Balancer for it, on prod's static IP.
-# Not listed in kustomization.yaml yet: the next chapter adds it, with its certificate.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -7,6 +6,7 @@ metadata:
   annotations:
     kubernetes.io/ingress.global-static-ip-name: color-api-prod-ip  # the address reserved for prod
     kubernetes.io/ingress.class: "gce"                               # GKE's external load balancer; deprecated, but GKE still reads it
+    networking.gke.io/managed-certificates: prod-mc                 # the ManagedCertificate(s) to serve, comma-separated
 spec:
   rules:
     - host: <YOUR_DOMAIN>                     # the bare domain...

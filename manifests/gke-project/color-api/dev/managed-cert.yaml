@@ -1,0 +1,8 @@
+# Dev's certificate: Google issues and renews it for these names, once they point at the Ingress.
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: dev-mc
+spec:
+  domains:
+    - dev.<YOUR_DOMAIN>
