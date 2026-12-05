@@ -247,7 +247,7 @@ The comment in the file matters. CoreDNS answers a lookup of the alias with the 
 
 The traffic generator in `default` just called both dev and prod, and nothing asked whether it was allowed to. The same goes for any Pod: one in dev can call `color-api.prod` as easily. With a real app, that's dev writing to prod's database because someone typed `.prod` into a config file.
 
-As [Namespaces](namespaces.md#3-what-a-namespace-does-and-doesnt-separate) said, a namespace isn't a firewall. The name decides where a request goes; to decide whether it may go there, add a [NetworkPolicy](../running-and-operating/security-basics.md#networkpolicy-namespaces-are-not-firewalls). It can allow traffic into prod only from chosen namespaces, picked by the `kubernetes.io/metadata.name` label you saw in [Creating and Managing Namespaces](managing-namespaces.md#1-create-dev-and-prod).
+As [Namespaces](namespaces.md#3-what-a-namespace-does-and-doesnt-separate) said, a namespace isn't a firewall. The name decides where a request goes; to decide whether it may go there, add a [NetworkPolicy](../gke-project/network-policies.md). It can allow traffic into prod only from chosen namespaces, picked by the `kubernetes.io/metadata.name` label you saw in [Creating and Managing Namespaces](managing-namespaces.md#1-create-dev-and-prod).
 
 ## Clean up
 

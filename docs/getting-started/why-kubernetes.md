@@ -22,11 +22,11 @@ Each of those is solvable with enough scripts. But the scripts grow, drift betwe
 
 | Challenge | With Docker alone | With Kubernetes |
 |-----------|-------------------|-----------------|
-| **Scheduling** | You pick a server for each container | Declare [CPU/memory requests](../resources-probes/requests-limits.md); the [scheduler](../core-objects/scheduling.md) places Pods |
-| **Self-healing** | Restarts on one host; unhealthy containers aren't replaced | [Probes](../running-and-operating/health-checks.md) catch failures; Pods are replaced on any node |
+| **Scheduling** | You pick a server for each container | Declare [CPU/memory requests](../resources-probes/requests-limits.md); the [scheduler](control-plane.md) places Pods |
+| **Self-healing** | Restarts on one host; unhealthy containers aren't replaced | [Probes](../resources-probes/health-probes.md) catch failures; Pods are replaced on any node |
 | **Load balancing** | Bring your own nginx/HAProxy | A [Service](../services/what-are-services.md) spreads traffic across Pods |
-| **Scaling** | Start containers by hand | Change `replicas`, or [autoscale](../running-and-operating/scaling.md) on metrics |
-| **Service discovery** | Names resolve within one host | [Cluster DNS](../networking/dns.md) works from any node |
+| **Scaling** | Start containers by hand | Change `replicas`, or [autoscale](../replicasets-deployments/scaling-deployments.md) on metrics |
+| **Service discovery** | Names resolve within one host | [Cluster DNS](../services/clusterip-services.md#5-how-the-name-works) works from any node |
 | **Config & secrets** | Copied onto every host | [ConfigMaps](../configmaps-secrets/introduction-to-configmaps.md) and [Secrets](../configmaps-secrets/introduction-to-secrets.md), injected at deploy |
 | **Releases** | Stop old, start new, roll back by hand | [Rolling updates](../replicasets-deployments/understanding-rollouts.md) with one-command rollback |
 | **Data** | Volumes tied to one host | [PersistentVolumeClaims](../volumes/introduction-to-pvcs.md) outlive the Pod |

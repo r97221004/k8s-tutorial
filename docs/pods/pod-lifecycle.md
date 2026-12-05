@@ -56,7 +56,7 @@ flowchart LR
 
 Two things surprise most people:
 
-- **Running doesn't mean working.** A container stuck in a crash loop still leaves its Pod in `Running`, because Kubernetes keeps restarting it. Whether the app is actually *ready to serve* is a separate question, answered by [Health Checks](../running-and-operating/health-checks.md).
+- **Running doesn't mean working.** A container stuck in a crash loop still leaves its Pod in `Running`, because Kubernetes keeps restarting it. Whether the app is actually *ready to serve* is a separate question, answered by [Health Probes](../resources-probes/health-probes.md).
 - **Succeeded and Failed are final.** A Pod never leaves them. Kubernetes doesn't revive a finished Pod; something else has to create a new one.
 
 ## STATUS is not the phase
@@ -71,7 +71,7 @@ The `STATUS` column in `kubectl get pods` is **not** the phase. It's a friendlie
 | `CrashLoopBackOff` | **Running** (a container keeps crashing and being restarted) |
 | `Completed` | Succeeded |
 | `Error` | Failed, or Running between crash-loop restarts |
-| `Terminating` | Not a phase: the Pod is being deleted and its containers are shutting down (see [Graceful Shutdown & Disruptions](../running-and-operating/graceful-shutdown.md)) |
+| `Terminating` | Not a phase: the Pod is being deleted and its containers are shutting down |
 
 When you need the real phase, ask for it directly:
 
@@ -132,7 +132,7 @@ The policy is set once per Pod and applies to all of its containers:
 | `restartPolicy` | Container exits `0` | Container exits non-zero | Typical use |
 |---|---|---|---|
 | `Always` (default) | restarted | restarted | Long-running servers. Deployments require it. |
-| `OnFailure` | left stopped → **Succeeded** | restarted | Batch work that should retry on errors, such as a [Job](../core-objects/job-cronjob.md) |
+| `OnFailure` | left stopped → **Succeeded** | restarted | Batch work that should retry on errors, such as a [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) |
 | `Never` | left stopped → **Succeeded** | left stopped → **Failed** | One-shot tasks you want to inspect afterwards |
 
 With `Always`, even a container that exits *successfully* is restarted. That's right for a web server, which should never exit, and wrong for a task that's meant to finish.

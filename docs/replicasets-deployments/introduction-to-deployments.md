@@ -200,13 +200,13 @@ Deleting the Deployment deletes its ReplicaSet, and with it the Pods, all the wa
 
 **Almost always.** For any app that runs continuously and doesn't need a stable identity or its own disk, such as a web server, an API, or a worker, write a Deployment. You'll rarely write a ReplicaSet yourself; it's the part of a Deployment that does the counting.
 
-A few workloads need a different controller, which later chapters cover:
+A few workloads need a different controller:
 
 | Workload | Controller |
 |---|---|
 | Stateless apps (most things) | **Deployment** |
-| One Pod per node, like a log agent | [DaemonSet](../core-objects/daemonset.md) |
-| Run to completion, like a batch job | [Job & CronJob](../core-objects/job-cronjob.md) |
+| One Pod per node, like a log agent | [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) |
+| Run to completion, like a batch job | [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) & [CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) |
 | Stable names and per-Pod storage, like a database | [StatefulSet](../statefulsets/introduction-to-statefulsets.md) |
 
 ## Best practices

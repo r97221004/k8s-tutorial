@@ -274,7 +274,7 @@ NAME     STATUS   ROLES           AGE   VERSION   HOSTNAME   OS
 node-1   Ready    control-plane   4d    v1.30.x   node-1     linux
 ```
 
-Nobody wrote these into a manifest. The kubelet puts them on the node when it registers, and [Scheduling](../core-objects/scheduling.md) uses labels like them to place Pods. `-L` titles each column with the part of the key after the `/`, so `kubernetes.io/os` shows up as `OS`.
+Nobody wrote these into a manifest. The kubelet puts them on the node when it registers, and the [scheduler](../getting-started/control-plane.md) can use labels like them to place Pods. `-L` titles each column with the part of the key after the `/`, so `kubernetes.io/os` shows up as `OS`.
 
 Don't invent keys under these prefixes. `app.kubernetes.io/` is under `kubernetes.io/` too, but it's the exception: Kubernetes defines its keys for you to use, so use them as documented, and put your own keys under your own prefix.
 

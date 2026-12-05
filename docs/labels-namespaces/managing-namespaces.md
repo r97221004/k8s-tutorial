@@ -57,7 +57,7 @@ kube-system       Active   5d    kubernetes.io/metadata.name=kube-system
 prod              Active   3s    env=prod,kubernetes.io/metadata.name=prod
 ```
 
-Namespaces take labels like anything else, so `kubectl get namespaces -l env` lists just your two environments. Kubernetes also adds `kubernetes.io/metadata.name` to every namespace, holding its name. That one's there so a selector can pick a namespace by name: a [NetworkPolicy](../running-and-operating/security-basics.md#networkpolicy-namespaces-are-not-firewalls), for example, uses a `namespaceSelector` on it to allow traffic from one namespace only.
+Namespaces take labels like anything else, so `kubectl get namespaces -l env` lists just your two environments. Kubernetes also adds `kubernetes.io/metadata.name` to every namespace, holding its name. That one's there so a selector can pick a namespace by name: a [NetworkPolicy](../gke-project/network-policies.md), for example, uses a `namespaceSelector` on it to allow traffic from one namespace only.
 
 A namespace's name ends up in DNS names, as [Cross-Namespace Service Communication](cross-namespace-services.md) shows, so the rules are strict: lowercase letters, digits, and `-`, up to 63 characters.
 
@@ -220,7 +220,7 @@ kubectl run net-test -n dev --rm -i --restart=Never --image=busybox:1.36 \
 <title>Welcome to nginx!</title>
 ```
 
-Dev just talked to prod, with nothing in between. Until you add a [NetworkPolicy](../running-and-operating/security-basics.md#networkpolicy-namespaces-are-not-firewalls), the namespaces are only names on the two groups.
+Dev just talked to prod, with nothing in between. Until you add a [NetworkPolicy](../gke-project/network-policies.md), the namespaces are only names on the two groups.
 
 ## 5. Deleting a namespace deletes everything in it
 

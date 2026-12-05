@@ -92,7 +92,7 @@ flowchart TB
 Three things make that work:
 
 - **A stable address.** A Service gets a virtual IP, its *ClusterIP*, that stays the same for the Service's whole life, however often its Pods are replaced.
-- **A stable name.** The cluster's DNS ([CoreDNS](../networking/dns.md)) gives every Service a name, so clients write `http://api-backend` instead of any IP. A Pod's own name normally isn't in DNS at all; the Service's name is what you connect to. (The exception is a [headless Service](../networking/dns.md), which gives each Pod behind it a DNS name of its own; StatefulSets use that.)
+- **A stable name.** The cluster's DNS ([CoreDNS](../services/clusterip-services.md#5-how-the-name-works)) gives every Service a name, so clients write `http://api-backend` instead of any IP. A Pod's own name normally isn't in DNS at all; the Service's name is what you connect to. (The exception is a [headless Service](../statefulsets/headless-services.md), which gives each Pod behind it a DNS name of its own; StatefulSets use that.)
 - **A selector, not a list.** Like a [ReplicaSet](../replicasets-deployments/what-are-replicasets.md#labels-and-selectors), a Service finds its Pods by **label**, re-evaluated continuously. A new Pod with the right label starts getting traffic as soon as it's ready; a Pod that's gone, or not ready, stops getting any. The current list of matching Pod addresses is kept in an object called **EndpointSlice**.
 
 The forwarding itself is done by **kube-proxy**, on every node: it watches Services and their endpoints, and sets up rules so that traffic to a Service's IP lands on one of its Pods. See [The Data Plane](../getting-started/data-plane.md).
@@ -158,7 +158,7 @@ client ──► nodeIP:nodePort ──► Service IP:port ──► Pod IP:targ
 
 | Type | Behavior | Use it for | Where you'll try it |
 |---|---|---|---|
-| **ClusterIP** (default) | A stable IP and DNS name, reachable **only inside the cluster** | Apps talking to each other, like a frontend calling an API. Often fronted by an [Ingress](../networking/ingress.md) for HTTP from outside | [ClusterIP Services](clusterip-services.md) |
+| **ClusterIP** (default) | A stable IP and DNS name, reachable **only inside the cluster** | Apps talking to each other, like a frontend calling an API. Often fronted by an [Ingress](../gke-project/ingress-objects.md) for HTTP from outside | [ClusterIP Services](clusterip-services.md) |
 | **NodePort** | A ClusterIP, **plus** a port opened on every node, reachable at `<NodeIP>:<nodePort>` | Exposing something outside the cluster without a load balancer, typically for development and testing | [NodePort Services](nodeport-services.md) |
 | **LoadBalancer** | A NodePort, **plus** an external IP from a cloud provider's load balancer | Production traffic from outside, on a cloud | Below |
 | **ExternalName** | **No** Pods and no proxying: the Service's name is a DNS alias for an outside hostname | Letting in-cluster apps reach an external service by an in-cluster name | [ExternalName Services](externalname-services.md) |

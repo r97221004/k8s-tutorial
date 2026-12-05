@@ -27,7 +27,7 @@ color-api-6d8f7b9c55-zt2kc   1/1     Running   0          1h
 mongodb-ss-0                 1/1     Running   0          1h
 ```
 
-If you deleted any of it to save money, apply its folders again first, as the last chapters did. NetworkPolicies were introduced in [Security Basics](../running-and-operating/security-basics.md#networkpolicy-namespaces-are-not-firewalls). Commands run from the repository's root.
+If you deleted any of it to save money, apply its folders again first, as the last chapters did. Commands run from the repository's root.
 
 ## 1. NetworkPolicies on GKE
 
@@ -38,7 +38,7 @@ A NetworkPolicy selects Pods by label, and says what traffic may reach them. Two
 
 So the usual pattern is two steps: a policy that selects every Pod and allows nothing, **default deny**, and then one policy per thing that should be allowed.
 
-[Security Basics](../running-and-operating/security-basics.md#networkpolicy-namespaces-are-not-firewalls) warned that a policy only works if the cluster's network plugin enforces it, and Flannel alone doesn't. On GKE Autopilot, that's taken care of: new Autopilot clusters use **GKE Dataplane V2**, built on Cilium, and in a cluster with Dataplane V2, NetworkPolicy enforcement is always on, as the [Dataplane V2 overview](https://cloud.google.com/kubernetes-engine/docs/concepts/dataplane-v2) says. Nothing to install or turn on.
+A policy only works if the cluster's network plugin enforces it; on `node-1`, Flannel alone doesn't. On GKE Autopilot, that's taken care of: new Autopilot clusters use **GKE Dataplane V2**, built on Cilium, and in a cluster with Dataplane V2, NetworkPolicy enforcement is always on, as the [Dataplane V2 overview](https://cloud.google.com/kubernetes-engine/docs/concepts/dataplane-v2) says. Nothing to install or turn on.
 
 Policies are namespaced: each one applies to Pods in its own namespace. Kubernetes' NetworkPolicy has no cluster-wide version, so a default deny for dev and prod is two copies, one in each.
 

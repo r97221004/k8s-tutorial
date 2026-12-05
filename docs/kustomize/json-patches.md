@@ -219,7 +219,7 @@ That's the last of Kustomize's main tools. Together, they cover most of what cha
 - **Strategic merge patches** for any other change to one object, or to a few, by `target`.
 - **JSON patches** for removals, and edits at a precise path, guarded with `test`.
 
-Generators make objects; the other three change them. For a change, try transformations, then strategic merge patches, then JSON patches: the first one that can express it is usually the clearest way to write it. [Part 17](../gke-project/project-overview.md) puts them to work, on a real project on GKE.
+Generators make objects; the other three change them. For a change, try transformations, then strategic merge patches, then JSON patches: the first one that can express it is usually the clearest way to write it. [Part 14](../gke-project/project-overview.md) puts them to work, on a real project on GKE.
 
 ## Best practices
 

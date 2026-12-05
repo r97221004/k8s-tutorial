@@ -171,8 +171,8 @@ Here's the catch with the picture from the start. Namespaces separate **names** 
 | Object names | Yes | |
 | What `kubectl get` shows | Yes, unless you use `-A` | |
 | CPU and memory | No. All namespaces share the nodes, so busy Pods in dev can starve prod | [Requests and limits](../resources-probes/requests-limits.md) on each Pod, and a [ResourceQuota](../resources-probes/resource-quotas.md) on the namespace's total |
-| Who can change what | No. Your admin account can change every namespace | [RBAC](../running-and-operating/security-basics.md#permissions-rbac) rules, scoped to a namespace |
-| Network traffic | No. Any Pod can reach any other Pod's IP | [NetworkPolicy](../running-and-operating/security-basics.md#networkpolicy-namespaces-are-not-firewalls) |
+| Who can change what | No. Your admin account can change every namespace | [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) rules, scoped to a namespace |
+| Network traffic | No. Any Pod can reach any other Pod's IP | [NetworkPolicy](../gke-project/network-policies.md) |
 | Service names in DNS | Partly. The short name only works inside the namespace | The full name works from anywhere, in [Cross-Namespace Service Communication](cross-namespace-services.md) |
 
 A namespace is a label on a group of objects, not a wall around them. You'll prove the network row in the [next chapter](managing-namespaces.md#4-namespaces-dont-stop-traffic), with a Pod in dev calling a Pod in prod. For a real boundary between teams or environments, you add the rules in the right-hand column on top.

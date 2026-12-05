@@ -25,7 +25,7 @@ The certificates depend on those records: Google only issues a certificate for a
 
 ## 1. Google-managed certificates
 
-On `node-1`, a certificate would have been yours to handle: get one from a certificate authority, store it with its private key in a Secret, point the Ingress at it, and renew it before it expires, as the TLS section of [Ingress](../networking/ingress.md#tls-shape) sketched. On GKE, Google can do all of that. A ManagedCertificate names the domains; GKE has Google Cloud request a certificate for them from a certificate authority, attaches it to the Ingress's load balancer, and renews it automatically.
+On `node-1`, a certificate would have been yours to handle: get one from a certificate authority, store it with its private key in a Secret, point the Ingress at it, and renew it before it expires. On GKE, Google can do all of that. A ManagedCertificate names the domains; GKE has Google Cloud request a certificate for them from a certificate authority, attaches it to the Ingress's load balancer, and renews it automatically.
 
 The conditions, from GKE's [guide to managed certificates](https://cloud.google.com/kubernetes-engine/docs/how-to/managed-certs):
 

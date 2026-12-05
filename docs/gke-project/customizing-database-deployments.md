@@ -20,7 +20,7 @@ mongodb-colordb-creds   Opaque   2      5d
 mongodb-root-creds      Opaque   2      5d
 ```
 
-[Bases and Overlays](../kustomize/bases-and-overlays.md#4-an-overlays-kustomization) introduced patches with a small example; Part 16's patching chapters, which cover them in full, aren't written yet. This chapter explains what it uses as it goes. Commands run from the repository's root.
+Part 13 covered patches in full, in [Introduction to Patching](../kustomize/introduction-to-patching.md), [Working with Strategic Merge Patches](../kustomize/strategic-merge-patches.md), and [Working with JSON Patches](../kustomize/json-patches.md). This chapter recaps what it uses as it goes. Commands run from the repository's root.
 
 ## 1. Two kinds of patch
 

@@ -31,8 +31,8 @@ By the end you'll be able to:
 - **Deploy and expose apps** with the core objects: Pods, Deployments, Services.
 - **Separate config from images** with ConfigMaps and Secrets, and **persist data** with PersistentVolumeClaims.
 - **Keep apps healthy and current** — health probes, resource limits, scaling, and rolling updates with rollback.
-- **Control where Pods run and who can touch them** — taints/tolerations for placement, RBAC and NetworkPolicy for access control.
-- **Route traffic in** with an Ingress, and **debug** confidently when things break.
+- **Configure many environments from one set of manifests** with Kustomize bases, overlays, and patches.
+- **Run it all on a managed cloud cluster** (GKE) — LoadBalancer Services, an Ingress with managed TLS, and NetworkPolicies to control who can reach what.
 
 Every section is hands-on: a manifest you `kubectl apply`, then watch take effect.
 
@@ -43,7 +43,7 @@ Two machines, plus basic shell and container familiarity:
 - **A control machine** (your laptop) with Ansible and SSH. It runs the playbook that builds the cluster; see the Ansible tutorial's [Install Ansible](https://github.com/r97221004/ansible-tutorial/blob/master/docs/getting-started/install-ansible.md).
 - **A target Linux VM** that becomes the single cluster node. You need SSH access and `sudo` on it. The companion Ansible tutorial uses **Ubuntu 22.04** (an Azure VM works well). A single-node lab is comfortable with **2 vCPU, 4 GB RAM, and 20 GB disk**. Start from a clean host if you can; old container runtimes, stale kubeconfigs, or half-removed clusters make first-time Kubernetes debugging unnecessarily noisy.
 
-**You'll need a cluster to follow along.** Provision the single-node cluster with the companion **[Ansible tutorial → kubeadm Role](https://github.com/r97221004/ansible-tutorial/blob/master/docs/roles/kubeadm.md)**. You don't install `kubectl` or anything else Kubernetes-related on your laptop: the role installs it all on the VM, and you work from there over SSH. The exception is Part 17, which runs on Google Kubernetes Engine instead, with `kubectl` and `gcloud` on your laptop. Then work through [Before You Start](docs/cluster-setup/before-you-start.md) before Part 3 to make sure the cluster is ready for the examples.
+**You'll need a cluster to follow along.** Provision the single-node cluster with the companion **[Ansible tutorial → kubeadm Role](https://github.com/r97221004/ansible-tutorial/blob/master/docs/roles/kubeadm.md)**. You don't install `kubectl` or anything else Kubernetes-related on your laptop: the role installs it all on the VM, and you work from there over SSH. The exception is Part 14, which runs on Google Kubernetes Engine instead, with `kubectl` and `gcloud` on your laptop. Then work through [Before You Start](docs/cluster-setup/before-you-start.md) before Part 3 to make sure the cluster is ready for the examples.
 
 ## Table of Contents
 
@@ -166,25 +166,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Deploying the New Color API Version**](docs/project/deploying-color-api-v2.md) — deploy color-api v2.0 against the database.
 - [**Project Wrap-Up and Clean-Up**](docs/project/wrap-up-and-clean-up.md) — look back at the project, and remove everything it created.
 
-**Part 13 — Core Objects**
-
-- [**Scheduling, Taints & Tolerations**](docs/core-objects/scheduling.md) — control where Pods can land.
-- [**DaemonSet (intro)**](docs/core-objects/daemonset.md) — one Pod per node.
-- [**Job & CronJob**](docs/core-objects/job-cronjob.md) — batch and scheduled work.
-
-**Part 14 — Running & Operating**
-
-- [**Scaling**](docs/running-and-operating/scaling.md) — manual and autoscaling.
-- [**Graceful Shutdown & Disruptions**](docs/running-and-operating/graceful-shutdown.md) — SIGTERM, preStop, drains, and PDBs.
-- [**Debugging**](docs/running-and-operating/debugging.md) — the commands that explain a broken Pod.
-- [**Security Basics**](docs/running-and-operating/security-basics.md) — ServiceAccounts, RBAC, Secrets, and NetworkPolicy.
-
-**Part 15 — Networking & Access**
-
-- [**Service Discovery & DNS**](docs/networking/dns.md) — find Pods by name.
-- [**Ingress**](docs/networking/ingress.md) — route external traffic by host/path.
-
-**Part 16 — Kustomize**
+**Part 13 — Kustomize**
 
 - [**Introduction to Kustomize**](docs/kustomize/introduction-to-kustomize.md) — what Kustomize is, and the problem it solves.
 - [**Our First Kustomize Project**](docs/kustomize/first-kustomize-project.md) — build and apply a first kustomization.
@@ -198,7 +180,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Working with Strategic Merge Patches**](docs/kustomize/strategic-merge-patches.md) — patch objects with strategic merge patches.
 - [**Working with JSON Patches**](docs/kustomize/json-patches.md) — patch objects with JSON patches.
 
-**Part 17 — Project: Color API on GKE**
+**Part 14 — Project: Color API on GKE**
 
 - [**GKE Project Overview**](docs/gke-project/project-overview.md) — what the project builds on Google Cloud, and how it differs from the earlier labs.
 - [**Creating a Google Cloud Platform (GCP) Account**](docs/gke-project/gcp-account.md) — set up the Google Cloud account the project runs in.

@@ -106,7 +106,7 @@ They aren't rivals so much as neighbours. A common pattern is to install third-p
 
 ## 5. Where it's used
 
-After this part, [Part 17](../gke-project/project-overview.md) runs color-api on Google Kubernetes Engine, in a dev and a prod environment, side by side. That's exactly the "almost the same" case: Kustomize configures both from one set of manifests.
+After this part, [Part 14](../gke-project/project-overview.md) runs color-api on Google Kubernetes Engine, in a dev and a prod environment, side by side. That's exactly the "almost the same" case: Kustomize configures both from one set of manifests.
 
 ## Best practices
 
@@ -117,4 +117,4 @@ After this part, [Part 17](../gke-project/project-overview.md) runs color-api on
 
 ---
 
-[← Ingress](../networking/ingress.md) · [↑ Contents](../../README.md) · [Our First Kustomize Project →](first-kustomize-project.md)
+[← Project Wrap-Up and Clean-Up](../project/wrap-up-and-clean-up.md) · [↑ Contents](../../README.md) · [Our First Kustomize Project →](first-kustomize-project.md)

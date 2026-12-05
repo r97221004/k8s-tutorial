@@ -32,7 +32,7 @@ It's the base-and-overlays idea from [Bases and Overlays](../kustomize/bases-and
 - **`_base`, with an underscore.** Folders sort alphabetically, so `_base` always comes first, above the environments that build on it.
 - **`dev/` and `prod/` right next to it**, without an `overlays/` folder around them. One level less of nesting.
 
-Both are conventions, not rules: Kustomize only follows the paths in each `kustomization.yaml`. Part 16 used `base/` and `overlays/<env>/`; this project uses the flatter layout. Pick one per project, and keep to it.
+Both are conventions, not rules: Kustomize only follows the paths in each `kustomization.yaml`. Part 13 used `base/` and `overlays/<env>/`; this project uses the flatter layout. Pick one per project, and keep to it.
 
 ## 2. The init script
 

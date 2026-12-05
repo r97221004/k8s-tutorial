@@ -201,7 +201,7 @@ NodePort is the simplest way in from outside, and for a lab or a quick test, it'
 | **One port per Service** | Ten web apps means ten ports, ten firewall rules, and ten URLs to hand out |
 | **The firewall is on you** | Kubernetes opens the port on the node, but you open, and close, the path to it |
 
-The next layers up fix these. A **LoadBalancer** Service puts one stable address in front of all the nodes, on normal ports; it builds on a NodePort, and needs a cloud provider or something like MetalLB, as [What Are Services](what-are-services.md#loadbalancer-on-a-bare-kubeadm-cluster) showed. An **[Ingress](../networking/ingress.md)** routes HTTP for many apps through one entry point, by hostname or path.
+The next layers up fix these. A **LoadBalancer** Service puts one stable address in front of all the nodes, on normal ports; it builds on a NodePort, and needs a cloud provider or something like MetalLB, as [What Are Services](what-are-services.md#loadbalancer-on-a-bare-kubeadm-cluster) showed. An **[Ingress](../gke-project/ingress-objects.md)** routes HTTP for many apps through one entry point, by hostname or path.
 
 ## Clean up
 
