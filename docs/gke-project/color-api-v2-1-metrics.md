@@ -188,7 +188,7 @@ docker push <YOUR_DOCKERHUB_USER>/color-api:2.1.0-dev
 docker rmi color-api:metrics
 ```
 
-The image is on Docker Hub, next to `2.0.0`. Nothing runs it yet: dev still runs `2.0.0`. [Deploying the Prod Overlay and Customizing the Dev Color API Image](prod-overlay-dev-image.md) switches dev to it, with Kustomize's `images`.
+The image is on Docker Hub, next to `2.0.0`. Nothing runs it yet: dev still runs `2.0.0`. [Deploying the Prod Overlay and Customizing the Dev Color API Image](prod-overlay-dev-image.md) switches dev to it, with a patch from [Customizing Database Deployments](customizing-database-deployments.md#2-dev-the-new-color-api-image).
 
 ### `/metrics` is public, too
 
