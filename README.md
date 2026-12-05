@@ -153,7 +153,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Mounting Secrets as Volumes**](docs/configmaps-secrets/secrets-as-volumes.md) — mount a Secret as files, with tight permissions, kept in memory on the node.
 
 <details>
-<summary><strong>Part 12 — Project: Color API with MongoDB</strong></summary>
+<summary><strong>Part 12 — 🛠️ Project: Color API with MongoDB</strong></summary>
 
 - [**Project Overview**](docs/project/project-overview.md) — what the project builds, and how the pieces fit together.
 - [**Creating Database Credentials**](docs/project/database-credentials.md) — create the credentials the database and the app will use.
@@ -185,7 +185,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Working with JSON Patches**](docs/kustomize/json-patches.md) — patch objects with JSON patches.
 
 <details>
-<summary><strong>Part 14 — Project: Color API on GKE</strong></summary>
+<summary><strong>Part 14 — 🛠️ Project: Color API on GKE</strong></summary>
 
 - [**GKE Project Overview**](docs/gke-project/project-overview.md) — what the project builds on Google Cloud, and how it differs from the earlier labs.
 - [**Creating a Google Cloud Platform (GCP) Account**](docs/gke-project/gcp-account.md) — set up the Google Cloud account the project runs in.
