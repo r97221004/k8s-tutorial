@@ -220,7 +220,7 @@ Two machines, plus basic shell and container familiarity:
 - [**Color API v2.1.0-dev: Exposing Prometheus Metrics**](docs/gke-project/color-api-v2-1-metrics.md) — add Prometheus metrics to color-api.
 - [**Customizing Database Deployments**](docs/gke-project/customizing-database-deployments.md) — customize the database's deployment per environment.
 - [**Deploying the Prod Overlay and Customizing the Dev Color API Image**](docs/gke-project/prod-overlay-dev-image.md) — deploy the production overlay, and customize the development image.
-- [**Denying All Ingress and Allowing Traffic Between Color API and MongoDB**](docs/gke-project/network-policies.md) — lock down traffic between Pods with NetworkPolicies. *(coming soon)*
+- [**Denying All Ingress and Allowing Traffic Between Color API and MongoDB**](docs/gke-project/network-policies.md) — lock down traffic between Pods with NetworkPolicies.
 - [**Allowing External Traffic into Color API Pods**](docs/gke-project/allowing-external-traffic.md) — let outside traffic reach color-api again. *(coming soon)*
 - [**Registering Our Website Domain**](docs/gke-project/registering-domain.md) — register a domain for the project. *(coming soon)*
 - [**Allocating Static IPs for Ingress**](docs/gke-project/static-ips.md) — reserve static IP addresses for Ingress. *(coming soon)*

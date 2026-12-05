@@ -74,12 +74,10 @@ kind: Kustomization
 
 namespace: dev    # every object generated here goes in dev
 
-labels:
-  - pairs:
-      app: mongodb    # on every object here, as in Part 12
-
 generatorOptions:
   disableNameSuffixHash: true    # keep the names stable: other folders refer to them
+  labels:
+    app: mongodb    # on both Secrets, as in Part 12
 
 secretGenerator:
   - name: mongodb-root-creds
@@ -93,9 +91,9 @@ secretGenerator:
 Everything in it is from Part 16:
 
 - **`namespace: dev`** puts both Secrets in `dev`, as in [Our First Kustomize Project](../kustomize/first-kustomize-project.md#2-the-kustomization).
-- **`labels`** adds `app: mongodb` to both, as Part 12 labelled its Secrets by hand, so `-l app=mongodb` finds them. Plain `pairs`: Secrets have no selectors, as [Transformations](../kustomize/transformations.md#3-labels-labels-and-why-not-commonlabels) explained.
 - **`secretGenerator`** with `envs` turns each `.env` file into a Secret, one key per line, as in [Generating Secrets](../kustomize/generating-secrets.md#2-the-secret-generator).
-- **`disableNameSuffixHash: true`** keeps the names as written, without the hash. [Generating Secrets](../kustomize/generating-secrets.md#3-referring-to-a-generated-name) showed why the hash is usually worth keeping: Kustomize rewrites references to it, so a changed Secret rolls out its Pods. But only references in the same build. MongoDB's StatefulSet and color-api will live in other folders, built on their own, and would never learn a hashed name. They need one that doesn't change: `mongodb-root-creds`, as in Part 12.
+- **`generatorOptions`** applies to everything the generators make, here both Secrets, as in [Generating ConfigMaps](../kustomize/generating-configmaps.md#5-the-hash-suffix). Its **`labels`** adds `app: mongodb`, as Part 12 labelled its Secrets by hand, so `-l app=mongodb` finds them. Only the generated objects get it, not anything this folder includes later: [Denying All Ingress](network-policies.md) adds a NetworkPolicy here, which has nothing to do with MongoDB.
+- **`disableNameSuffixHash: true`**, also under `generatorOptions`, keeps the names as written, without the hash. [Generating Secrets](../kustomize/generating-secrets.md#3-referring-to-a-generated-name) showed why the hash is usually worth keeping: Kustomize rewrites references to it, so a changed Secret rolls out its Pods. But only references in the same build. MongoDB's StatefulSet and color-api will live in other folders, built on their own, and would never learn a hashed name. They need one that doesn't change: `mongodb-root-creds`, as in Part 12.
 
 Without the hash, a changed `.env` file updates the Secret in place, under the same name, and nothing restarts. For these passwords, that's fine: as section 4 explains, they're never meant to change.
 
