@@ -1,0 +1,19 @@
+# MongoDB's Pods accept connections from color-api's Pods, on MongoDB's port, and nothing else.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-color-api
+spec:
+  podSelector:              # the Pods this policy is about: MongoDB's
+    matchLabels:
+      app: mongodb
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:      # from Pods in the same namespace with this label
+            matchLabels:
+              app: color-api
+      ports:
+        - protocol: TCP
+          port: 27017
