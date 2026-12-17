@@ -88,6 +88,36 @@ The **kubelet** on the Pod's node runs the probes, not the control plane. Each p
 
 An `httpGet` probe is only as good as the endpoint it calls. If `/` just returns a static page, it passes even when the app behind it is stuck. That's why apps get endpoints made for probes, like `/health` and `/ready`, which check what really matters. You'll add them to color-api in the [next chapter](color-api-health-endpoints.md).
 
+### Where an `httpGet` probe connects
+
+An `httpGet` probe names a `path` and a `port`, and usually nothing else. It also has a `host` field, and leaving it out is almost always right. Without it, the kubelet connects to the **Pod's own IP address**, on that port. Two things follow:
+
+- **The app must listen on the Pod's address, not only on `localhost`.** An app bound to `127.0.0.1` answers `curl localhost` from inside its container, but refuses the kubelet's connection, which comes from outside the container, to the Pod's IP. The probe fails with `connection refused`, while the app works fine from the inside. Most servers listen on every address by default; color-api does, through Express.
+- **The request's `Host` header is the Pod's IP and port**, like `10.244.0.15:8080`. An app that only answers for the names it knows, like Django with `ALLOWED_HOSTS`, rejects it with a `400`, and the probe fails.
+
+Setting `host` looks like a fix for either, but it isn't. The kubelet runs on the node, not in the Pod, so `host` is resolved and connected to **from the node**:
+
+| `host` set to | Where the request goes | What happens |
+|---|---|---|
+| Nothing (the default) | The Pod's IP | Checks this container. What you want |
+| `localhost` or `127.0.0.1` | The **node's** own loopback | Checks the node, not the Pod: `connection refused`, or worse, a pass from whatever the node runs on that port |
+| A Service name, like `color-api` | Nowhere | The node doesn't use the cluster's DNS, so the name doesn't resolve: `no such host` |
+| A Service's ClusterIP | Any Pod behind the Service | Checks the Service, not this container. One Pod's probe passes because of another Pod, even when this container runs no server at all, or fails because of one |
+
+The same applies to a `tcpSocket` probe, which has a `host` field too. An `exec` probe is different: its command runs inside the container, so `localhost` there is the container's own.
+
+If the app needs a particular name, send it in a header instead, as the [Kubernetes documentation](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/#http-probes) recommends. The probe still goes to the Pod's IP, with the name the app expects:
+
+```yaml
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8080
+    httpHeaders:
+      - name: Host
+        value: color-api.example.com
+```
+
 ## 3. When it counts as failing
 
 One failed check doesn't mean much: a request can time out once on a busy node. So each probe has settings for how often to check, and how many failures in a row it takes:
@@ -137,6 +167,7 @@ Probes are easy to get wrong in ways that make things worse, not better:
 
 - **Give every long-running app a readiness probe.** Without one, a Pod gets traffic, and counts as available in a rollout, as soon as its process starts.
 - **Use endpoints made for probes**, like `/health` and `/ready`, not your app's home page.
+- **Leave `host` out of `httpGet` and `tcpSocket` probes.** The probe then checks this Pod, at its own IP. If the app needs a particular name, send it in the `Host` header with `httpHeaders`.
 - **Check each probe against the mistakes in step 5** before you ship it: what it checks, how patient it is, and how long its timeout is.
 - **When a container keeps restarting without crashing, suspect its liveness probe.** `kubectl describe pod` shows `Liveness probe failed` events when that's the cause.
 
